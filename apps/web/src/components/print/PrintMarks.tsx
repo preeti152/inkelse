@@ -41,10 +41,10 @@ export function RegistrationMark({ className }: { className?: string }) {
   );
 }
 
-/** CMYK + tint colour bar, like the strip along the edge of a press sheet. */
+/** Tonal step bar (ink to stone), like the density strip along a press sheet. */
 export function ColorBar({ className, compact = false }: { className?: string; compact?: boolean }) {
-  const solids = ['#0AAEEC', '#E91E63', '#FFD600', '#111111'];
-  const tints = compact ? [] : ['#7FD3F5', '#F48FB1', '#FFF176', '#8C857C', '#D9D2C9', '#F5F2ED'];
+  const solids = ['#111111', '#5C5750', '#B9B3AA', '#E6E1DA'];
+  const tints = compact ? [] : ['#3A3734', '#8C857C', '#D9D2C9', '#F5F2ED'];
   return (
     <span aria-hidden="true" className={cn('inline-flex h-3 overflow-hidden', className)}>
       {[...solids, ...tints].map((c) => (

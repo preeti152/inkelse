@@ -33,9 +33,9 @@ const LAYOUTS = [
 
 const EDGES = [
   { id: 'none', name: 'Natural', color: null },
-  { id: 'cyan', name: 'Cyan', color: '#0AAEEC' },
-  { id: 'magenta', name: 'Magenta', color: '#E91E63' },
-  { id: 'yellow', name: 'Yellow', color: '#FFD600' },
+  { id: 'ink', name: 'Ink black', color: '#111111' },
+  { id: 'silver', name: 'Silver', color: '#B9B3AA' },
+  { id: 'gold', name: 'Gold', color: '#B89A5E' },
 ] as const;
 
 const DETAILS = ['Monogram seal', 'Rounded corners'] as const;
@@ -51,7 +51,7 @@ export function CardStudio() {
   const [name, setName] = useState('Your Name');
   const [title, setTitle] = useState('Founder');
   const [finishId, setFinishId] = useState<string>('black');
-  const [edgeId, setEdgeId] = useState<string>('magenta');
+  const [edgeId, setEdgeId] = useState<string>('gold');
   const [details, setDetails] = useState<string[]>(['Monogram seal']);
   const [foilId, setFoilId] = useState<string>('silver');
   const [layoutId, setLayoutId] = useState<string>('classic');

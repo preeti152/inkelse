@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * BusinessCard3D — the Inkelse card as a real 3D object.
- * Front: matte black with a silver-foil wordmark, foil seal and a painted CMYK edge. Back: stone with live contact
+ * Front: matte black with a silver-foil wordmark and foil seal. Back: stone with live contact
  * details (tap-to-call / mail). Tilts toward the pointer; flips on hover
  * (desktop) or tap (touch / keyboard via the button).
  */
@@ -59,12 +59,8 @@ export function BusinessCard3D({ className }: { className?: string }) {
               </span>
             </div>
             <Logo variant="monogram" className="h-7 w-7 self-end text-[#CFC9C0]" />
-            {/* Painted CMYK edge */}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[3px]">
-              {['#0AAEEC', '#E91E63', '#FFD600', '#F5F2ED'].map((c) => (
-                <span key={c} className="flex-1" style={{ backgroundColor: c }} />
-              ))}
-            </span>
+            {/* Silver-foil edge */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[linear-gradient(90deg,#8F8981,#EEEAE4_45%,#B9B3AA_70%,#8F8981)] opacity-80" />
             {/* Foil sheen */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[6px] bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.10)_50%,transparent_65%)]" />
           </div>
@@ -86,11 +82,6 @@ export function BusinessCard3D({ className }: { className?: string }) {
                 inkelse.com · {CONTACT.address.city}
               </span>
             </div>
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[3px]">
-              {['#0AAEEC', '#E91E63', '#FFD600', '#111111'].map((c) => (
-                <span key={c} className="flex-1" style={{ backgroundColor: c }} />
-              ))}
-            </span>
           </div>
         </motion.div>
       </motion.div>

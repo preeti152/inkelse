@@ -51,9 +51,6 @@ export function HowWeWork() {
                 {/* Node on the rule */}
                 <span className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-coal/20 bg-sand-100 text-coal transition-all duration-500 group-hover:border-coal group-hover:bg-coal group-hover:text-sand-50">
                   <Icon className="h-6 w-6" strokeWidth={1.25} />
-                  <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-coal text-[10px] font-medium text-sand-50 transition-colors group-hover:bg-sand-50 group-hover:text-coal">
-                    {i + 1}
-                  </span>
                 </span>
                 {/* Card */}
                 <div className="flex-1 border border-coal/10 bg-sand-50/60 p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:border-coal/25 group-hover:bg-sand-50 group-hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)] lg:mt-6">
