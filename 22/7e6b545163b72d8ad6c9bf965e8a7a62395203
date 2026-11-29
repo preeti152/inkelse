@@ -1,0 +1,54 @@
+apps/web/src/lib/brand-images.ts
+  s_984beccf989876::t_7764107cfdc7a7 2-3,5-11
+apps/web/src/components/marketing/HeroInkelse.tsx
+  s_984beccf989876::t_7764107cfdc7a7 3-4,6,9-10,20-23,27-28,30-50,59,63-65,67-73,104,112,115,117-118,121-122,125,127-130,132-163
+  s_984beccf989876::t_745997e1be07b4 29,124,126,131
+apps/web/src/components/marketing/FeaturedProjects.tsx
+  s_984beccf989876::t_7764107cfdc7a7 4,7,9,13-15,19-30,33-53,57,78,82,88-102,105-118
+apps/web/src/app/about/page.tsx
+  s_984beccf989876::t_7764107cfdc7a7 27
+apps/web/src/components/marketing/Services.tsx
+  s_984beccf989876::t_745997e1be07b4 88,126,147
+  s_984beccf989876::t_7764107cfdc7a7 4,12,42,58,67,87,109,117,119,136,141,145-146,148-154
+apps/web/src/components/marketing/WhyInkelse.tsx
+  s_984beccf989876::t_7764107cfdc7a7 3-5,9-15,18,32,34,39,41-43,45-46
+apps/web/next.config.ts
+  s_984beccf989876::t_745997e1be07b4 15-16
+apps/web/src/app/projects/page.tsx
+  s_984beccf989876::t_7764107cfdc7a7 24
+apps/web/src/components/layout/PageHero.tsx
+  s_984beccf989876::t_7764107cfdc7a7 3,19,26,76,78-83,85
+  s_984beccf989876::t_745997e1be07b4 84
+apps/web/src/components/marketing/HowWeWork.tsx
+  s_984beccf989876::t_7764107cfdc7a7 4,11,32,34-39
+  s_984beccf989876::t_745997e1be07b4 33
+apps/web/src/app/services/page.tsx
+  s_984beccf989876::t_7764107cfdc7a7 27
+apps/web/src/components/marketing/StudioStatement.tsx
+  s_984beccf989876::t_7764107cfdc7a7 4,12,19,23-24,26-31
+  s_984beccf989876::t_745997e1be07b4 25
+apps/web/src/app/page.tsx
+  s_984beccf989876::t_7764107cfdc7a7 24
+apps/web/src/app/services/[slug]/page.tsx
+  s_984beccf989876::t_7764107cfdc7a7 1,13,37-38,49,90-91,93-98
+  s_984beccf989876::t_745997e1be07b4 92
+apps/web/src/app/not-found.tsx
+  s_984beccf989876::t_745997e1be07b4 31
+  s_984beccf989876::t_7764107cfdc7a7 1,30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "227e6b545163b72d8ad6c9bf965e8a7a62395203",
+  "prompts": {},
+  "sessions": {
+    "s_984beccf989876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb0f5b06-85f1-4d10-92c9-3508e1e5428c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "preeti152 <preetidhankar2002@gmail.com>"
+    }
+  }
+}
