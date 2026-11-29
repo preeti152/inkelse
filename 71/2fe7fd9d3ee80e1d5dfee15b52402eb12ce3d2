@@ -1,0 +1,25 @@
+apps/web/src/components/motion/Reveal.tsx
+  s_984beccf989876::t_c9aab50ef8a9aa 3-4,83-88,92-94,98,104-105
+apps/web/src/components/marketing/ScrollStatement.tsx
+  s_984beccf989876::t_ca7fbb61d51cb9 3-4,9,12-14,19-23,34-36,41-46,51,53,58,63-67,69,72-73,78-82,86,100,106-108
+  s_984beccf989876::t_78ec692b2b1f77 40
+apps/web/src/components/marketing/Faq.tsx
+  s_984beccf989876::t_7a878c05eb1428 6,10,43-61
+  s_984beccf989876::t_b106c792f3f8d1 62-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "712fe7fd9d3ee80e1d5dfee15b52402eb12ce3d2",
+  "prompts": {},
+  "sessions": {
+    "s_984beccf989876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb0f5b06-85f1-4d10-92c9-3508e1e5428c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "preeti152 <preetidhankar2002@gmail.com>"
+    }
+  }
+}
