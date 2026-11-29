@@ -1,0 +1,21 @@
+.gitignore
+  s_4c6af4b3daef1d::t_ec004a967cc5fa 1-2
+README.md
+  s_4c6af4b3daef1d::t_ad9c9daec0f37d 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5bb13bac30b539863f2d093f190615e873368984",
+  "prompts": {},
+  "sessions": {
+    "s_4c6af4b3daef1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ab4904c5-404d-4388-9644-f2e2cc026518",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "preeti152 <preetidhankar2002@gmail.com>"
+    }
+  }
+}
