@@ -7,6 +7,7 @@ import { CONTACT, BRAND, getWhatsAppUrl } from '@inkora/brand';
 import { Logo } from '@/components/brand/Logo';
 import { Reveal, MaskLines } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
+import { SheetMarker } from '@/components/print/PrintMarks';
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -61,6 +62,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
       {/* ── Coal panel ─────────────────────────────────── */}
       <div className="relative flex flex-col justify-between bg-coal px-6 py-20 text-sand-50 md:px-10 lg:px-14 lg:py-24 xl:pl-20">
         <div>
+          <SheetMarker n={10} title="Contact" tone="light" className="mb-10" />
           <Reveal>
             <p className="label text-sand/55">Get in touch</p>
           </Reveal>
@@ -97,6 +99,17 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </li>
             ))}
           </ul>
+          {/* Map — recovered from the original site, toned to the coal panel */}
+          <div className="mt-10 overflow-hidden border border-sand/15">
+            <iframe
+              title={`${BRAND.nameDisplay} location — ${CONTACT.address.city}`}
+              src={`https://www.google.com/maps?q=${encodeURIComponent(CONTACT.mapQuery)}&output=embed`}
+              className="h-48 w-full grayscale invert-[0.92] contrast-[0.9]"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
           <div className="mt-10 flex items-end justify-between gap-6">
             <p className="text-sm leading-relaxed text-sand/55">
               {CONTACT.address.city}, {CONTACT.address.state}, {CONTACT.address.country}

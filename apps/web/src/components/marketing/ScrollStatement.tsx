@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { Logo } from '@/components/brand/Logo';
+import { SheetMarker } from '@/components/print/PrintMarks';
 
 const STATEMENT =
   'Inkelse means beyond ink. We bring every touchpoint of your brand — the card in a hand, the box on a desk, the sign at the door — under one roof, so it all feels unmistakably yours.';
@@ -20,6 +21,7 @@ export function ScrollStatement() {
   return (
     <section aria-label="Our belief" className="relative overflow-hidden bg-sand">
       <div ref={ref} className="mx-auto grid max-w-[90rem] gap-10 px-6 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:px-14">
+        <SheetMarker n={2} title="Belief" className="lg:col-span-12" />
         <div className="flex items-start justify-between lg:col-span-2 lg:flex-col">
           <p className="label text-mute">Our belief</p>
           <Logo variant="monogram" className="h-12 w-12 text-coal" />

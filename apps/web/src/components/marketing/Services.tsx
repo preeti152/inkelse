@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -9,7 +8,9 @@ import { SERVICES } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { ServiceIcon } from '@/components/brand/ServiceIcon';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
-import { SERVICE_IMAGES } from '@/lib/brand-images';
+import { SERVICE_ART } from '@/lib/brand-images';
+import { ObjectTile } from '@/components/art/ObjectTile';
+import { SheetMarker } from '@/components/print/PrintMarks';
 
 /**
  * Section 3 — Services as an editorial index: large numbered rows that fill
@@ -21,6 +22,7 @@ export function Services() {
     <Stage id="services" tone="paper">
       {/* Header row */}
       <div className="mx-auto grid max-w-[90rem] gap-10 px-6 py-20 md:px-10 md:py-24 lg:grid-cols-12 lg:px-14">
+        <SheetMarker n={3} title="Services" className="lg:col-span-12" />
         <SectionHeading className="lg:col-span-7" label="What we do" lines={['One studio.', 'Every brand touchpoint.']} />
         <Reveal delay={0.15} className="flex flex-col justify-end lg:col-span-5">
           <p className="text-lg leading-relaxed text-coal/75">
@@ -39,7 +41,7 @@ export function Services() {
   );
 }
 
-/** Numbered service rows with a cursor-following photograph (desktop). */
+/** Numbered service rows with a cursor-following brand object (desktop). */
 export function ServiceIndex() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<number | null>(null);
@@ -55,7 +57,7 @@ export function ServiceIndex() {
   };
 
   const current = active === null ? null : SERVICES[active];
-  const img = current ? SERVICE_IMAGES[current.slug] : null;
+  const art = current ? SERVICE_ART[current.slug] : null;
 
   return (
     <ul
@@ -64,7 +66,7 @@ export function ServiceIndex() {
       onPointerLeave={() => setActive(null)}
     >
       {SERVICES.map((s, i) => {
-        const thumb = SERVICE_IMAGES[s.slug];
+        const thumb = SERVICE_ART[s.slug];
         return (
           <li key={s.id} className="border-b border-coal/10">
             <Link
@@ -84,8 +86,8 @@ export function ServiceIndex() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 {thumb && (
-                  <span className="relative col-span-3 aspect-square overflow-hidden bg-sand-300 sm:col-span-2 lg:hidden">
-                    <Image src={thumb.src} alt="" fill sizes="25vw" className="object-cover" />
+                  <span className="relative col-span-3 aspect-square overflow-hidden sm:col-span-2 lg:hidden">
+                    <ObjectTile art={thumb.art} scale={0.72} />
                   </span>
                 )}
                 <span className="col-span-7 flex items-center gap-4 sm:col-span-8 lg:col-span-5">
@@ -106,7 +108,7 @@ export function ServiceIndex() {
         );
       })}
 
-      {/* Cursor-following photograph (desktop, pointer only) */}
+      {/* Cursor-following brand object (desktop, pointer only) */}
       {!reduce && (
         <motion.div
           aria-hidden="true"
@@ -114,16 +116,16 @@ export function ServiceIndex() {
           className="pointer-events-none absolute left-0 top-0 z-20 hidden lg:block"
         >
           <AnimatePresence>
-            {img && (
+            {art && (
               <motion.div
-                key={img.src}
+                key={art.art}
                 initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
                 animate={{ opacity: 1, scale: 1, rotate: -3 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute -left-36 -top-48 h-64 w-72 overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]"
               >
-                <Image src={img.src} alt="" fill sizes="288px" className="object-cover" />
+                <ObjectTile art={art.art} scale={0.6} rotate={-4} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -133,25 +135,17 @@ export function ServiceIndex() {
   );
 }
 
-/** The six-service photo grid (hairlines, no gaps). Shared by the homepage and /services. */
+/** The six-service grid with a vector brand object per service (hairlines, no gaps). */
 export function ServiceGrid() {
   return (
     <StaggerGroup className="grid gap-px border-y border-coal/10 bg-coal/10 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s, i) => {
-        const img = SERVICE_IMAGES[s.slug];
+        const img = SERVICE_ART[s.slug];
         return (
           <motion.div key={s.id} variants={itemVariants} className="bg-sand-100">
             <Link href={`/services/${s.slug}`} className="group flex h-full flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden bg-sand-300">
-                {img && (
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                  />
-                )}
+              <div className="relative aspect-[16/10] overflow-hidden">
+                {img && <ObjectTile art={img.art} label={img.alt} scale={0.55} />}
                 <span className="absolute left-5 top-5 bg-sand-50/90 px-2.5 py-1 text-[11px] font-medium tracking-[0.2em] text-coal backdrop-blur">
                   {String(i + 1).padStart(2, '0')}
                 </span>
