@@ -71,7 +71,13 @@ export function Faq() {
               const btnId = `${baseId}-q-${i}`;
               const panelId = `${baseId}-a-${i}`;
               return (
-                <li key={f.q} className="border-b border-coal/15">
+                <li
+                  key={f.q}
+                  className={cn(
+                    'border-b border-coal/15 px-4 transition-colors duration-500 md:px-6',
+                    isOpen ? 'bg-sand-50 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.35)]' : 'hover:bg-sand-50/50',
+                  )}
+                >
                   <h3>
                     <button
                       id={btnId}
@@ -81,7 +87,7 @@ export function Faq() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="group flex w-full items-center gap-6 py-6 text-left"
                     >
-                      <span className="w-8 shrink-0 text-[11px] font-medium tracking-[0.2em] text-mute">
+                      <span className={cn('w-8 shrink-0 text-[11px] font-medium tracking-[0.2em] transition-colors', isOpen ? 'text-coal' : 'text-mute')}>
                         {String(i + 1).padStart(2, '0')}
                       </span>
                       <span className="flex-1 text-xl font-light tracking-tight text-coal md:text-2xl">

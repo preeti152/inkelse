@@ -50,7 +50,11 @@ export function BusinessCard3D({ className }: { className?: string }) {
           <div className="absolute inset-0 flex flex-col justify-between rounded-[6px] bg-[#141414] p-[7%] text-sand-50 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55),0_2px_0_rgba(255,255,255,0.06)_inset] [backface-visibility:hidden]">
             <div>
               <span className="block text-[clamp(1.1rem,2.4vw,1.6rem)] font-light lowercase leading-none tracking-wordmark">{BRAND.name}</span>
-              <span className="mt-2 block text-[8px] font-medium uppercase tracking-label text-sand/70">{BRAND.description}</span>
+              <span className="mt-2 block text-[7.5px] font-medium uppercase leading-[1.6] tracking-[0.24em] text-sand/70">
+                Design to print,
+                <br />
+                beyond the screen.
+              </span>
             </div>
             <Logo variant="monogram" className="h-7 w-7 self-end text-sand-50" />
             {/* Foil sheen */}

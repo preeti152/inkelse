@@ -45,18 +45,32 @@ function Defs() {
   );
 }
 
-function Wordmark({ x, y, size, fill = 'url(#ink-foil)', anchor = 'middle', rotate = 0, tagline = true }: {
+function Wordmark({ x, y, size, fill = 'url(#ink-foil)', anchor = 'middle', rotate = 0, tagline = true, lines = 1 }: {
   x: number; y: number; size: number; fill?: string; anchor?: 'start' | 'middle'; rotate?: number; tagline?: boolean;
+  /** 2 = break the tagline over two lines (for narrow objects, as on the brand board). */
+  lines?: 1 | 2;
 }) {
+  const tag = { fontSize: size * 0.19, fontWeight: 500, letterSpacing: size * 0.06, textAnchor: anchor, fill, opacity: 0.85 } as const;
+  const tag2 = { ...tag, fontSize: size * 0.2, letterSpacing: size * 0.05 } as const;
   return (
     <g transform={rotate ? `rotate(${rotate} ${x} ${y})` : undefined} style={SANS}>
       <text x={x} y={y} fontSize={size} fontWeight={300} letterSpacing={size * 0.14} textAnchor={anchor} fill={fill}>
         inkelse
       </text>
-      {tagline && (
-        <text x={x} y={y + size * 0.62} fontSize={size * 0.19} fontWeight={500} letterSpacing={size * 0.06} textAnchor={anchor} fill={fill} opacity={0.85}>
+      {tagline && lines === 1 && (
+        <text x={x} y={y + size * 0.62} {...tag}>
           DESIGN TO PRINT, BEYOND THE SCREEN.
         </text>
+      )}
+      {tagline && lines === 2 && (
+        <>
+          <text x={x} y={y + size * 0.6} {...tag2}>
+            DESIGN TO PRINT,
+          </text>
+          <text x={x} y={y + size * 0.88} {...tag2}>
+            BEYOND THE SCREEN.
+          </text>
+        </>
       )}
     </g>
   );
@@ -156,7 +170,7 @@ export function CupArt({ className }: P) {
       <ellipse cx="120" cy="34" rx="62" ry="12" fill="#232323" />
       <ellipse cx="146" cy="32" rx="10" ry="3" fill="#0A0A0A" />
       <Seal cx={120} cy={150} r={22} stroke="#E8E8E8" />
-      <Wordmark x={120} y={210} size={22} />
+      <Wordmark x={120} y={210} size={22} lines={2} />
     </svg>
   );
 }
@@ -189,7 +203,7 @@ export function SwingTagArt({ className }: P) {
       <circle cx="115" cy="88" r="7" fill="#BFB6AB" />
       <circle cx="115" cy="88" r="4" fill="#E6E1DA" />
       <Seal cx={115} cy={170} r={18} stroke="#1A1A1A" />
-      <Wordmark x={115} y={236} size={22} fill="#1A1A1A" />
+      <Wordmark x={115} y={236} size={22} fill="#1A1A1A" lines={2} />
     </svg>
   );
 }
@@ -203,7 +217,7 @@ export function ToteArt({ className }: P) {
       <rect x="30" y="110" width="320" height="330" rx="4" fill="url(#ink-sheen-dark)" />
       <rect x="30" y="110" width="320" height="330" rx="4" filter="url(#ink-grain)" />
       <rect x="30" y="110" width="320" height="22" fill="#000" opacity="0.35" />
-      <Wordmark x={190} y={300} size={50} rotate={-3} />
+      <Wordmark x={190} y={300} size={50} rotate={-3} lines={2} />
     </svg>
   );
 }
@@ -228,7 +242,7 @@ export function StandeeArt({ className }: P) {
       <rect x="44" y="16" width="132" height="378" rx="3" fill={BLACK} />
       <rect x="44" y="16" width="132" height="378" rx="3" fill="url(#ink-sheen-dark)" />
       <Seal cx={110} cy={110} r={26} stroke="#E8E8E8" />
-      <Wordmark x={110} y={210} size={24} />
+      <Wordmark x={110} y={206} size={24} lines={2} />
       <rect x="70" y="300" width="80" height="22" rx="11" fill="none" stroke="#E8E8E8" strokeWidth="1.2" />
       <text x="110" y="315" fontSize="8" letterSpacing="2" textAnchor="middle" fill="#E8E8E8" style={SANS}>WELCOME</text>
     </svg>
