@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn';
 const NAV_LINKS = [
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Work' },
+  { href: '/brand', label: 'Brand' },
   { href: '/#box-studio', label: 'Box Studio' },
   { href: '/about', label: 'Studio' },
   { href: '/contact', label: 'Contact' },
@@ -65,7 +66,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-7 xl:gap-10">
             {NAV_LINKS.map((link) => {
               const active = isActive(link.href);
               return (

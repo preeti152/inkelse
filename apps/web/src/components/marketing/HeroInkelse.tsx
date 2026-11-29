@@ -1,13 +1,13 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, PenTool, Printer, Package, Gift, MessageCircle } from 'lucide-react';
 import { BRAND, CONTACT, getWhatsAppUrl } from '@inkora/brand';
 import { MaskLines, EASE_OUT } from '@/components/motion/Reveal';
 import { BusinessCard3D } from '@/components/three/BusinessCard3D';
+import { LivePhoto } from './LivePhoto';
 
 const PILLARS = [
   { icon: PenTool, label: 'Design' },
@@ -33,8 +33,6 @@ export function HeroInkelse() {
   const py = useMotionValue(0);
   const spx = useSpring(px, { stiffness: 60, damping: 16 });
   const spy = useSpring(py, { stiffness: 60, damping: 16 });
-  const tiltX = useTransform(spy, (v) => v * -5);
-  const tiltY = useTransform(spx, (v) => v * 6);
   const cardX = useTransform(spx, (v) => v * 28);
   const cardY = useTransform(spy, (v) => v * 20);
 
@@ -119,25 +117,9 @@ export function HeroInkelse() {
           initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
           animate={{ clipPath: 'inset(0 0 0 0%)' }}
           transition={{ duration: 1.4, delay: 0.1, ease: EASE_OUT }}
-          className="relative aspect-square overflow-hidden bg-sand-300 [perspective:1400px] sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
+          className="relative aspect-square overflow-hidden bg-sand-300 sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
         >
-          <motion.div style={{ y: imageY, rotateX: tiltX, rotateY: tiltY, scale: 1.02 }} className="absolute inset-[-3.5%_-1.5%]">
-            <motion.div
-              initial={reduce ? false : { scale: 1.06 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.2, delay: 0.1, ease: EASE_OUT }}
-              className="absolute inset-0"
-            >
-              <Image quality={90}
-                src="/images/brand/hero-flatlay.jpg"
-                alt="Inkelse branded stationery flat-lay: gift box, business cards, notebook, coffee cup, envelope with seal, swing tag and tote bag in matte black and stone."
-                fill
-                priority
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-center"
-              />
-            </motion.div>
-          </motion.div>
+          <LivePhoto priority parallaxY={imageY} className="absolute inset-0" />
 
           {/* Floating 3D card (desktop) */}
           <motion.div

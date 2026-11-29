@@ -8,6 +8,7 @@ import { Logo } from '@/components/brand/Logo';
 
 const STUDIO = [
   { href: '/projects', label: 'Work' },
+  { href: '/brand', label: 'Brand board' },
   { href: '/about', label: 'Studio' },
   { href: '/#process', label: 'Process' },
   { href: '/contact', label: 'Contact' },
