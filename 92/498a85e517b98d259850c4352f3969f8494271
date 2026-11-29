@@ -1,0 +1,44 @@
+apps/web/src/components/marketing/ScrollStatement.tsx
+  s_984beccf989876::t_ebc2b578a99edc 3,6-7,10-11,13-21,31,34-36,38-44,46-74,76-78,81-82,84,91-95
+apps/web/src/components/marketing/ContactSection.tsx
+  s_984beccf989876::t_4efade274439be 112-114,185-198
+  s_984beccf989876::t_ba34531264c12a 123,138
+apps/web/src/components/marketing/StudioStatement.tsx
+  s_984beccf989876::t_9ad29bf6640cba 40,45,47
+  s_984beccf989876::t_3de79a10c95e29 7
+apps/web/src/components/marketing/TestimonialsSection.tsx
+  s_984beccf989876::t_4efade274439be 8,27-32,34-48
+apps/web/src/components/marketing/Industries.tsx
+  s_984beccf989876::t_57f636e563d38e 1-2,4-12,15-17,20,23-24,26-28,30-44
+apps/web/src/components/marketing/HowWeWork.tsx
+  s_984beccf989876::t_858756c22c376f 11
+  s_984beccf989876::t_6023702194b764 5,42,46-66
+  s_984beccf989876::t_0788f8f9b35990 12
+apps/web/src/components/marketing/BoxStudio.tsx
+  s_984beccf989876::t_3a131fcf31ab1c 4,15-25,42,226-248,250,285
+apps/web/src/components/marketing/WhyInkelse.tsx
+  s_984beccf989876::t_d7d20afcf72472 10-11,20-21,23,25-27,57,214-219,222-228
+apps/web/src/components/layout/FooterCMYK.tsx
+  s_984beccf989876::t_a678a83b0ebefa 6
+  s_984beccf989876::t_cee830569ad41e 91-93,95-98
+apps/web/src/components/marketing/Services.tsx
+  s_984beccf989876::t_9ad29bf6640cba 23,26
+apps/web/src/app/page.tsx
+  s_984beccf989876::t_e7335fe8affe95 41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "92498a85e517b98d259850c4352f3969f8494271",
+  "prompts": {},
+  "sessions": {
+    "s_984beccf989876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb0f5b06-85f1-4d10-92c9-3508e1e5428c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "preeti152 <preetidhankar2002@gmail.com>"
+    }
+  }
+}
