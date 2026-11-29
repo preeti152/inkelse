@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion';
 import { cn } from '@/lib/cn';
 
 /** Shared easing — "expo out": quick start, long soft landing. */
@@ -79,27 +80,29 @@ export function MaskLines({
   inView?: boolean;
 }) {
   const reduce = useReducedMotion();
+  // Observe the whole block — a line hidden inside its own clipped mask can't
+  // be "seen" by IntersectionObserver, which left some lines stuck invisible.
+  const blockRef = useRef<HTMLSpanElement>(null);
+  const seen = useInView(blockRef, { once: true, margin: '0px 0px -10% 0px' });
+  const show = !inView || seen;
+
   return (
     <Tag className={className}>
       <span className="sr-only">{lines.join(' ')}</span>
-      {lines.map((line, i) => {
-        const target = { y: '0%' };
-        const trigger = inView
-          ? { whileInView: target, viewport: { once: true, margin: '-40px' } }
-          : { animate: target };
-        return (
-          <span key={i} aria-hidden="true" className="block overflow-hidden pb-[0.08em]">
+      <span ref={blockRef} aria-hidden="true" className="block">
+        {lines.map((line, i) => (
+          <span key={i} className="block overflow-hidden pb-[0.08em]">
             <motion.span
               className={cn('block', lineClassName)}
               initial={reduce ? false : { y: '105%' }}
-              {...trigger}
+              animate={show ? { y: '0%' } : { y: '105%' }}
               transition={{ duration: 1.1, delay: delay + i * 0.12, ease: EASE_OUT }}
             >
               {line}
             </motion.span>
           </span>
-        );
-      })}
+        ))}
+      </span>
     </Tag>
   );
 }

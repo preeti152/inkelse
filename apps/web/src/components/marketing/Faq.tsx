@@ -3,10 +3,11 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Plus, MessageCircle, Sparkles } from 'lucide-react';
-import { FAQS, getWhatsAppUrl } from '@inkora/brand';
+import { CONTACT, FAQS, getWhatsAppUrl } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { Reveal, SectionHeading } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
+import { BusinessCard3D } from '@/components/three/BusinessCard3D';
 
 /** Opens the on-site assistant (ContactDock listens for this event). */
 export function openAssistant() {
@@ -37,6 +38,27 @@ export function Faq() {
                   <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                   WhatsApp
                 </a>
+              </div>
+            </Reveal>
+
+            {/* Quick facts + the card to keep */}
+            <Reveal delay={0.25} className="mt-12 grid gap-10 border-t border-coal/15 pt-8 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <dl className="space-y-4 text-[14px]">
+                {[
+                  { k: 'Studio hours', v: CONTACT.hours },
+                  { k: 'Based in', v: `${CONTACT.address.city}, ${CONTACT.address.country}` },
+                  { k: 'Replies', v: 'Within a few hours' },
+                  { k: 'Delivery', v: 'Pan-India, tracked' },
+                ].map((f) => (
+                  <div key={f.k} className="flex items-baseline justify-between gap-4 border-b border-coal/10 pb-3">
+                    <dt className="label text-mute">{f.k}</dt>
+                    <dd className="text-right text-coal">{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="hidden max-w-[16rem] sm:block">
+                <p className="label mb-4 text-mute">Keep our card</p>
+                <BusinessCard3D />
               </div>
             </Reveal>
           </div>
