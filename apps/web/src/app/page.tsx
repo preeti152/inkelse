@@ -7,6 +7,7 @@ import { BrandBand } from '@/components/marketing/BrandBand';
 import { Services } from '@/components/marketing/Services';
 import { ScrollStatement } from '@/components/marketing/ScrollStatement';
 import { BoxStudio } from '@/components/marketing/BoxStudio';
+import { CardStudio } from '@/components/marketing/CardStudio';
 import { Faq } from '@/components/marketing/Faq';
 import { StudioStatement } from '@/components/marketing/StudioStatement';
 import { FeaturedProjects } from '@/components/marketing/FeaturedProjects';
@@ -40,6 +41,7 @@ export default function HomePage() {
         <Services />
         <StudioStatement />
         <BoxStudio />
+        <CardStudio />
         <FeaturedProjects />
         <WhyInkelse />
         <Industries />

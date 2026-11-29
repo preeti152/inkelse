@@ -83,7 +83,7 @@ export function LivePhoto({
           animate={
             reduce
               ? { scale: 1, opacity: 1 }
-              : { scale: [1, 1.07, 1.03, 1], x: ['0%', '-1.6%', '1.2%', '0%'], y: ['0%', '-1.2%', '0.8%', '0%'], opacity: 1 }
+              : { scale: [1, 1.035, 1.015, 1], x: ['0%', '-1%', '0.8%', '0%'], y: ['0%', '-0.8%', '0.6%', '0%'], opacity: 1 }
           }
           transition={
             reduce
@@ -98,7 +98,7 @@ export function LivePhoto({
           <div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             style={{
-              width: `max(110cqw, calc(110cqh * ${PHOTO.w / PHOTO.h}))`,
+              width: `max(104cqw, calc(104cqh * ${PHOTO.w / PHOTO.h}))`,
               aspectRatio: `${PHOTO.w} / ${PHOTO.h}`,
             }}
           >

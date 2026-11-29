@@ -24,7 +24,8 @@ export default function AboutPage() {
           label="The studio"
           lines={['Design to print,', 'beyond the screen.']}
           lead={BRAND.longDescription}
-          image={{ src: '/images/brand/hero-flatlay.jpg', alt: 'Inkelse branded stationery flat-lay in matte black and stone' }}
+          scene="hero"
+          slug="The studio · Proof 01"
         />
         <BrandBand />
         <StudioStatement />

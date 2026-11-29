@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -9,7 +8,8 @@ import { SERVICES } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { ServiceIcon } from '@/components/brand/ServiceIcon';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
-import { SERVICE_IMAGES } from '@/lib/brand-images';
+import { SERVICE_ART } from '@/lib/brand-images';
+import { ObjectTile } from '@/components/art/ObjectTile';
 
 /**
  * Section 3 — Services as an editorial index: large numbered rows that fill
@@ -55,7 +55,7 @@ export function ServiceIndex() {
   };
 
   const current = active === null ? null : SERVICES[active];
-  const img = current ? SERVICE_IMAGES[current.slug] : null;
+  const art = current ? SERVICE_ART[current.slug] : null;
 
   return (
     <ul
@@ -64,7 +64,7 @@ export function ServiceIndex() {
       onPointerLeave={() => setActive(null)}
     >
       {SERVICES.map((s, i) => {
-        const thumb = SERVICE_IMAGES[s.slug];
+        const thumb = SERVICE_ART[s.slug];
         return (
           <li key={s.id} className="border-b border-coal/10">
             <Link
@@ -84,8 +84,8 @@ export function ServiceIndex() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 {thumb && (
-                  <span className="relative col-span-3 aspect-square overflow-hidden bg-sand-300 sm:col-span-2 lg:hidden">
-                    <Image quality={90} src={thumb.src} alt="" fill sizes="25vw" className="object-cover" />
+                  <span className="relative col-span-3 aspect-square overflow-hidden sm:col-span-2 lg:hidden">
+                    <ObjectTile art={thumb.art} scale={0.72} />
                   </span>
                 )}
                 <span className="col-span-7 flex items-center gap-4 sm:col-span-8 lg:col-span-5">
@@ -114,16 +114,16 @@ export function ServiceIndex() {
           className="pointer-events-none absolute left-0 top-0 z-20 hidden lg:block"
         >
           <AnimatePresence>
-            {img && (
+            {art && (
               <motion.div
-                key={img.src}
+                key={art.art}
                 initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
                 animate={{ opacity: 1, scale: 1, rotate: -3 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute -left-36 -top-48 h-64 w-72 overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]"
               >
-                <Image quality={90} src={img.src} alt="" fill sizes="288px" className="object-cover" />
+                <ObjectTile art={art.art} scale={0.6} rotate={-4} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -138,20 +138,12 @@ export function ServiceGrid() {
   return (
     <StaggerGroup className="grid gap-px border-y border-coal/10 bg-coal/10 sm:grid-cols-2 lg:grid-cols-3">
       {SERVICES.map((s, i) => {
-        const img = SERVICE_IMAGES[s.slug];
+        const img = SERVICE_ART[s.slug];
         return (
           <motion.div key={s.id} variants={itemVariants} className="bg-sand-100">
             <Link href={`/services/${s.slug}`} className="group flex h-full flex-col">
-              <div className="relative aspect-[16/10] overflow-hidden bg-sand-300">
-                {img && (
-                  <Image quality={90}
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                  />
-                )}
+              <div className="relative aspect-[16/10] overflow-hidden">
+                {img && <ObjectTile art={img.art} label={img.alt} scale={0.55} />}
                 <span className="absolute left-5 top-5 bg-sand-50/90 px-2.5 py-1 text-[11px] font-medium tracking-[0.2em] text-coal backdrop-blur">
                   {String(i + 1).padStart(2, '0')}
                 </span>

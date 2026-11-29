@@ -1,14 +1,14 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { PROCESS_STEPS } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
+import { FlatLay } from '@/components/art/FlatLay';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
 
 /**
- * Section — Process. Split intro (heading + envelope photograph), then five
+ * Section — Process. Split intro (heading + live mail flat-lay), then five
  * columns on a single rule that draws itself across as the section scrolls by.
  */
 export function HowWeWork() {
@@ -29,14 +29,8 @@ export function HowWeWork() {
             </p>
           </Reveal>
         </div>
-        <Reveal delay={0.1} className="relative min-h-[16rem] overflow-hidden bg-sand-300 lg:col-span-6 lg:min-h-[22rem]">
-          <Image quality={90}
-            src="/images/brand/envelope.jpg"
-            alt="Black Inkelse envelope sealed with a stone k monogram sticker"
-            fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
-            className="object-cover"
-          />
+        <Reveal delay={0.1} className="relative min-h-[18rem] overflow-hidden lg:col-span-6 lg:min-h-[24rem]">
+          <FlatLay scene="mail" className="absolute inset-0" />
         </Reveal>
       </div>
 
