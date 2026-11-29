@@ -1,12 +1,13 @@
 'use client';
 
+import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, PenTool, Printer, Package, Gift, MessageCircle } from 'lucide-react';
 import { BRAND, CONTACT, getWhatsAppUrl } from '@inkora/brand';
-import { EASE_OUT } from '@/components/motion/Reveal';
-import { FlatLay } from '@/components/art/FlatLay';
-import { ColorBar, CropMarks, RegistrationMark, SlugLine } from '@/components/print/PrintMarks';
+import { MaskLines, EASE_OUT } from '@/components/motion/Reveal';
+import { BusinessCard3D } from '@/components/three/BusinessCard3D';
 
 const PILLARS = [
   { icon: PenTool, label: 'Design' },
@@ -15,16 +16,38 @@ const PILLARS = [
   { icon: Gift, label: 'Corporate gifting' },
 ];
 
-const LINES = ['Design.', 'Print.', 'Build Brands.'];
-
 /**
- * Section 1 — Hero as "Proof 01".
- * Left: the board's typography framed by crop marks; each headline line slips
- * into CMYK misregistration on hover. Right: a live vector flat-lay of the
- * brand objects (drop-in, depth parallax, hover-to-lift with labels).
+ * Section 1 — Hero, composed like the brand board.
+ * Left: tagline, "Design. Print. Build Brands.", rule, subline, CTAs, pillars.
+ * Right: the branded flat-lay as a physical surface — it tilts in 3D toward
+ * the pointer, while a real 3D business card floats above it at a different depth.
  */
 export function HeroInkelse() {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '3%']);
+
+  // Pointer → table tilt
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spx = useSpring(px, { stiffness: 60, damping: 16 });
+  const spy = useSpring(py, { stiffness: 60, damping: 16 });
+  const tiltX = useTransform(spy, (v) => v * -5);
+  const tiltY = useTransform(spx, (v) => v * 6);
+  const cardX = useTransform(spx, (v) => v * 28);
+  const cardY = useTransform(spy, (v) => v * 20);
+
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || e.pointerType !== 'mouse') return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    px.set(0);
+    py.set(0);
+  };
 
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 16 },
@@ -33,34 +56,21 @@ export function HeroInkelse() {
   });
 
   return (
-    <div className="relative bg-sand pt-20">
+    <div ref={ref} className="relative bg-sand pt-20">
       <div className="studio-light paper relative grid lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12">
         {/* ── Copy ─────────────────────────────────────────── */}
         <div className="relative z-10 flex flex-col justify-center px-6 pb-14 pt-14 md:px-10 lg:col-span-6 lg:py-16 lg:pl-14 lg:pr-10 xl:pl-20">
-          <motion.div {...fade(0)} className="flex items-center gap-4">
-            <ColorBar compact />
-            <p className="label text-mute">{BRAND.description}</p>
-          </motion.div>
+          <motion.p {...fade(0)} className="label text-mute">
+            {BRAND.description}
+          </motion.p>
 
-          {/* Headline framed by crop marks */}
-          <div className="relative mt-10 w-fit py-2 pr-6 text-coal/35">
-            <CropMarks inset={10} />
-            <h1 className="text-[length:clamp(2.75rem,4.6vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.03em] text-coal">
-              <span className="sr-only">{LINES.join(' ')}</span>
-              {LINES.map((line, i) => (
-                <span key={line} aria-hidden="true" className="block overflow-hidden pb-[0.06em]">
-                  <motion.span
-                    className="misreg block w-fit cursor-default"
-                    initial={reduce ? false : { y: '105%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 1.1, delay: 0.15 + i * 0.12, ease: EASE_OUT }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-          </div>
+          <MaskLines
+            as="h1"
+            inView={false}
+            delay={0.15}
+            lines={['Design.', 'Print.', 'Build Brands.']}
+            className="mt-8 text-[length:clamp(2.75rem,4.6vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.03em] text-coal"
+          />
 
           <motion.span {...fade(0.6)} className="rule mt-10 text-coal" />
 
@@ -91,7 +101,7 @@ export function HeroInkelse() {
             ))}
           </motion.ul>
 
-          <motion.div {...fade(1.05)} className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-coal/65">
+          <motion.p {...fade(1.05)} className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-coal/65">
             <a href={`tel:${CONTACT.phoneHref}`} className="link-u pb-0.5">
               {CONTACT.phone}
             </a>
@@ -99,23 +109,58 @@ export function HeroInkelse() {
             <a href={`mailto:${CONTACT.email}`} className="link-u pb-0.5">
               {CONTACT.email}
             </a>
-          </motion.div>
-          <SlugLine className="mt-6">Inkelse · Proof 01 · {CONTACT.address.city} · C M Y K · 100%</SlugLine>
+          </motion.p>
         </div>
 
-        {/* ── Live vector flat-lay ─────────────────────────── */}
+        {/* ── Flat-lay as a 3D surface ─────────────────────── */}
         <motion.div
+          onPointerMove={onMove}
+          onPointerLeave={onLeave}
           initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
           animate={{ clipPath: 'inset(0 0 0 0%)' }}
-          transition={{ duration: 1.3, delay: 0.05, ease: EASE_OUT }}
-          className="relative aspect-[4/5] sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
+          transition={{ duration: 1.4, delay: 0.1, ease: EASE_OUT }}
+          className="relative aspect-square overflow-hidden bg-sand-300 [perspective:1400px] sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
         >
-          <FlatLay scene="hero" delay={0.6} className="absolute inset-0" />
-          <RegistrationMark className="absolute right-5 top-5 h-6 w-6 text-coal/50" />
-          <RegistrationMark className="absolute bottom-5 left-5 h-6 w-6 text-coal/50" />
-          <div className="pointer-events-none absolute bottom-6 right-6 hidden items-center gap-3 lg:flex">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-coal/55">Hover the objects</span>
-            <ColorBar />
+          <motion.div style={{ y: imageY, rotateX: tiltX, rotateY: tiltY, scale: 1.02 }} className="absolute inset-[-3.5%_-1.5%]">
+            <motion.div
+              initial={reduce ? false : { scale: 1.06 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 2.2, delay: 0.1, ease: EASE_OUT }}
+              className="absolute inset-0"
+            >
+              <Image quality={90}
+                src="/images/brand/hero-flatlay.jpg"
+                alt="Inkelse branded stationery flat-lay: gift box, business cards, notebook, coffee cup, envelope with seal, swing tag and tote bag in matte black and stone."
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-center"
+              />
+            </motion.div>
+          </motion.div>
+
+          {/* Floating 3D card (desktop) */}
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 40, rotate: -8 }}
+            animate={{ opacity: 1, y: 0, rotate: -6 }}
+            transition={{ duration: 1.2, delay: 1.1, ease: EASE_OUT }}
+            className="absolute bottom-10 left-10 hidden w-[17rem] lg:block xl:w-[19rem]"
+          >
+            <motion.div style={{ x: cardX, y: cardY }}>
+              <BusinessCard3D />
+            </motion.div>
+          </motion.div>
+
+          {/* Scroll cue */}
+          <div className="pointer-events-none absolute bottom-8 right-8 hidden items-center gap-3 lg:flex">
+            <span className="label text-coal/70 [writing-mode:vertical-rl]">Scroll</span>
+            <span className="relative h-16 w-px overflow-hidden bg-coal/20">
+              <motion.span
+                className="absolute inset-x-0 top-0 h-6 bg-coal"
+                animate={reduce ? undefined : { y: [-24, 64] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            </span>
           </div>
         </motion.div>
       </div>

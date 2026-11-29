@@ -1,13 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { MaskLines, EASE_OUT } from '@/components/motion/Reveal';
-import { FlatLay, type SCENES } from '@/components/art/FlatLay';
-import { ObjectTile } from '@/components/art/ObjectTile';
-import type { ArtKey } from '@/components/art/Objects';
-import { ColorBar, CropMarks, SlugLine } from '@/components/print/PrintMarks';
 
 /**
  * PageHero — opening band for inner pages, in the brand-board layout:
@@ -19,24 +16,16 @@ export function PageHero({
   lines,
   lead,
   back,
-  scene,
-  art,
-  slug,
+  image,
   children,
 }: {
   label: string;
   lines: string[];
   lead?: React.ReactNode;
   back?: { href: string; label: string };
-  /** A live vector flat-lay scene for the right half. */
-  scene?: keyof typeof SCENES;
-  /** …or a single large brand object. */
-  art?: ArtKey;
-  /** Slug-line text printed under the visual. */
-  slug?: string;
+  image?: { src: string; alt: string };
   children?: React.ReactNode;
 }) {
-  const image = !!(scene || art);
   const reduce = useReducedMotion();
   const fade = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 14 },
@@ -84,20 +73,16 @@ export function PageHero({
             initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
             animate={{ clipPath: 'inset(0 0 0 0%)' }}
             transition={{ duration: 1.3, delay: 0.1, ease: EASE_OUT }}
-            className="relative min-h-[22rem] overflow-hidden lg:min-h-0"
+            className="relative min-h-[20rem] overflow-hidden bg-sand-300 lg:min-h-0"
           >
-            {scene ? (
-              <FlatLay scene={scene} delay={0.5} className="absolute inset-0" />
-            ) : art ? (
-              <ObjectTile art={art} scale={0.6} className="absolute inset-0" />
-            ) : null}
-            <div className="pointer-events-none absolute inset-6 text-coal/35 md:inset-10">
-              <CropMarks inset={0} />
-            </div>
-            <div className="pointer-events-none absolute bottom-5 right-6 flex items-center gap-3 md:right-10">
-              {slug && <SlugLine>{slug}</SlugLine>}
-              <ColorBar compact />
-            </div>
+            <motion.div
+              initial={reduce ? false : { scale: 1.1 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 2, delay: 0.1, ease: EASE_OUT }}
+              className="absolute inset-0"
+            >
+              <Image quality={90} src={image.src} alt={image.alt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            </motion.div>
           </motion.div>
         )}
       </div>

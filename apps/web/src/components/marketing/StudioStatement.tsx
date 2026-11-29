@@ -1,38 +1,38 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { BRAND, INDUSTRIES } from '@inkora/brand';
 import { Reveal, MaskLines } from '@/components/motion/Reveal';
-import { FlatLay } from '@/components/art/FlatLay';
-import { CropMarks, SheetMarker, SlugLine } from '@/components/print/PrintMarks';
 
 /**
- * Studio statement — full-bleed split: a live stationery flat-lay (slow parallax)
+ * Studio statement — full-bleed split: the notebook photograph (slow parallax)
  * beside the brand story and the industries Inkelse serves.
  */
 export function StudioStatement() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-3%', '3%']);
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-6%', '6%']);
 
   return (
     <section ref={ref} aria-label="The studio" className="grid bg-sand lg:grid-cols-2">
-      <div className="relative min-h-[28rem] overflow-hidden lg:min-h-[44rem]">
-        <motion.div style={{ y }} className="absolute inset-[-4%_0]">
-          <FlatLay scene="stationery" delay={0.1} className="absolute inset-0" />
+      <div className="relative min-h-[26rem] overflow-hidden bg-sand-300 lg:min-h-[44rem]">
+        <motion.div style={{ y }} className="absolute inset-[-8%_0]">
+          <Image quality={90}
+            src="/images/brand/notebook.jpg"
+            alt="Inkelse notebook with wordmark, tagline and an oversized k on stone paper"
+            fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover"
+          />
         </motion.div>
-        <div className="pointer-events-none absolute inset-8 text-coal/40 md:inset-12">
-          <CropMarks inset={0} />
-        </div>
-        <SlugLine className="absolute bottom-5 left-6 md:left-10">Stationery suite · Proof 04</SlugLine>
       </div>
 
       <div className="studio-light flex flex-col justify-center px-6 py-20 md:px-10 lg:px-16 xl:px-24">
-        <SheetMarker n={4} title="Studio" className="mb-10" />
         <Reveal>
           <p className="label text-mute">The studio</p>
         </Reveal>

@@ -159,18 +159,3 @@
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-
-/* Print misregistration — CMYK plates slip apart on hover (headlines). */
-.misreg {
-  transition: text-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 450ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.misreg:hover,
-.group:hover .misreg-group {
-  text-shadow: -3px 0 0 rgba(10, 174, 236, 0.55), 3px 1px 0 rgba(233, 30, 99, 0.5), 0 3px 0 rgba(255, 214, 0, 0.6);
-}
-.misreg-group {
-  transition: text-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .misreg:hover { text-shadow: none; }
-}

@@ -7,8 +7,6 @@ import { FAQS, getWhatsAppUrl } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { Reveal, SectionHeading } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
-import { SheetMarker } from '@/components/print/PrintMarks';
-import { BusinessCard3D } from '@/components/three/BusinessCard3D';
 
 /** Opens the on-site assistant (ContactDock listens for this event). */
 export function openAssistant() {
@@ -23,7 +21,6 @@ export function Faq() {
   return (
     <Stage id="faq" tone="sand" divider>
       <div className="mx-auto grid max-w-[90rem] gap-12 px-6 py-20 md:px-10 md:py-28 lg:grid-cols-12 lg:px-14">
-        <SheetMarker n={9} title="Questions" className="lg:col-span-12" />
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
             <SectionHeading label="Good to know" lines={['Questions,', 'answered.']} />
@@ -41,10 +38,6 @@ export function Faq() {
                   WhatsApp
                 </a>
               </div>
-            </Reveal>
-            <Reveal delay={0.25} className="mt-14 hidden max-w-xs lg:block">
-              <p className="label mb-4 text-mute">Keep our card</p>
-              <BusinessCard3D />
             </Reveal>
           </div>
         </div>

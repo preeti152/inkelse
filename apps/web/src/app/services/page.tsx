@@ -24,8 +24,7 @@ export default function ServicesPage() {
           label="What we do"
           lines={['Every brand touchpoint,', 'one studio.']}
           lead={`${BRAND.nameDisplay} handles everything from a single business card to a full event — designed, produced and delivered under one roof.`}
-          scene="gifting"
-          slug="Services · Proof 02"
+          image={{ src: '/images/brand/box.jpg', alt: 'Black Inkelse rigid gift box with white foil wordmark' }}
         />
         <BrandBand />
         <ServiceGrid />

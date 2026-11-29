@@ -6,7 +6,6 @@ import { BOX_FINISHES, BOX_DETAILS, getWhatsAppUrl } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { Reveal, SectionHeading } from '@/components/motion/Reveal';
 import { GiftBox3D } from '@/components/three/GiftBox3D';
-import { CropMarks, SheetMarker } from '@/components/print/PrintMarks';
 import { cn } from '@/lib/cn';
 
 const QUANTITIES = ['25', '50', '100', '250', '500+'];
@@ -37,7 +36,6 @@ export function BoxStudio() {
       <div className="grid lg:grid-cols-12">
         {/* ── Controls ──────────────────────────────────── */}
         <div className="flex flex-col justify-center px-6 py-20 md:px-10 lg:col-span-5 lg:px-14 lg:py-24 xl:pl-20">
-          <SheetMarker n={5} title="Box Studio" className="mb-10" />
           <SectionHeading label="Box Studio · try it" lines={['Design your', 'gift box. In 3D.']} />
           <Reveal delay={0.15}>
             <p className="mt-8 max-w-md text-lg leading-relaxed text-coal/75">
@@ -144,9 +142,6 @@ export function BoxStudio() {
           <span className="label absolute right-6 top-6 text-coal/60 md:right-10 md:top-8">
             {finish.name} · {qty} pcs
           </span>
-          <div className="pointer-events-none absolute inset-8 text-coal/30 md:inset-12">
-            <CropMarks inset={0} />
-          </div>
           <GiftBox3D finish={finish} open={open} details={details} className="absolute inset-0" />
         </div>
       </div>

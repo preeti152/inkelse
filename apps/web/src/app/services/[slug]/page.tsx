@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -9,8 +10,7 @@ import { WhatsAppBubble } from '@/components/chat/WhatsAppBubble';
 import { PageHero } from '@/components/layout/PageHero';
 import { ServiceIcon } from '@/components/brand/ServiceIcon';
 import { CtaBand } from '@/components/marketing/CtaBand';
-import { SERVICE_ART } from '@/lib/brand-images';
-import { ObjectTile } from '@/components/art/ObjectTile';
+import { SERVICE_IMAGES } from '@/lib/brand-images';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -34,8 +34,8 @@ export default async function ServicePage({ params }: PageProps) {
 
   const idx = SERVICES.findIndex((s) => s.slug === slug);
   const next = SERVICES[(idx + 1) % SERVICES.length];
-  const art = SERVICE_ART[service.slug];
-  const nextArt = SERVICE_ART[next.slug];
+  const img = SERVICE_IMAGES[service.slug];
+  const nextImg = SERVICE_IMAGES[next.slug];
 
   return (
     <>
@@ -46,8 +46,7 @@ export default async function ServicePage({ params }: PageProps) {
           label={`Service ${String(idx + 1).padStart(2, '0')}`}
           lines={[service.name]}
           lead={service.description}
-          art={art?.art ?? 'box'}
-          slug={`Service ${String(idx + 1).padStart(2, '0')} · Proof`}
+          image={img}
         />
 
         {/* Overview + offerings */}
@@ -88,9 +87,15 @@ export default async function ServicePage({ params }: PageProps) {
               <ArrowRight className="arrow-nudge h-8 w-8" strokeWidth={1} />
             </p>
           </div>
-          {nextArt && (
-            <div className="relative hidden min-h-[14rem] overflow-hidden md:col-span-4 md:block">
-              <ObjectTile art={nextArt.art} scale={0.5} className="absolute inset-0" />
+          {nextImg && (
+            <div className="relative hidden min-h-[14rem] overflow-hidden bg-sand-300 md:col-span-4 md:block">
+              <Image quality={90}
+                src={nextImg.src}
+                alt={nextImg.alt}
+                fill
+                sizes="33vw"
+                className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+              />
             </div>
           )}
         </Link>

@@ -1,15 +1,14 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { PROCESS_STEPS } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
-import { SheetMarker } from '@/components/print/PrintMarks';
-import { ProjectTracker } from './ProjectTracker';
 
 /**
- * Section — Process. Split intro (heading + live project tracker), then five
+ * Section — Process. Split intro (heading + envelope photograph), then five
  * columns on a single rule that draws itself across as the section scrolls by.
  */
 export function HowWeWork() {
@@ -21,7 +20,6 @@ export function HowWeWork() {
   return (
     <Stage id="process" tone="paper" divider>
       <div className="mx-auto grid max-w-[90rem] items-stretch gap-10 px-6 pt-20 md:px-10 md:pt-24 lg:grid-cols-12 lg:px-14">
-        <SheetMarker n={8} title="Process" className="lg:col-span-12" />
         <div className="flex flex-col justify-end lg:col-span-6">
           <SectionHeading label="How we work" lines={['Five steps.', 'Zero guesswork.']} />
           <Reveal delay={0.15}>
@@ -31,8 +29,14 @@ export function HowWeWork() {
             </p>
           </Reveal>
         </div>
-        <Reveal delay={0.1} className="lg:col-span-6">
-          <ProjectTracker className="h-full min-h-[26rem]" />
+        <Reveal delay={0.1} className="relative min-h-[16rem] overflow-hidden bg-sand-300 lg:col-span-6 lg:min-h-[22rem]">
+          <Image quality={90}
+            src="/images/brand/envelope.jpg"
+            alt="Black Inkelse envelope sealed with a stone k monogram sticker"
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
         </Reveal>
       </div>
 

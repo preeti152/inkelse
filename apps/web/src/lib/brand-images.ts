@@ -1,15 +1,12 @@
-import type { ArtKey } from '@/components/art/Objects';
-
 /**
- * Which vector brand object represents each service (see components/art/Objects).
- * Plain module so both server pages and client components can import it.
- * (Replaces the old low-resolution JPG crops, which have been removed.)
+ * Brand photography (crops of the Inkelse flat-lay in /public/images/brand).
+ * Kept in a plain module so both server pages and client components can use it.
  */
-export const SERVICE_ART: Record<string, { art: ArtKey; alt: string }> = {
-  printing: { art: 'cards', alt: 'Inkelse business cards in matte black and stone' },
-  'corporate-gifting': { art: 'box', alt: 'Black Inkelse rigid gift box with foil wordmark' },
-  signage: { art: 'standee', alt: 'Black Inkelse standee with monogram and wordmark' },
-  packaging: { art: 'tag', alt: 'Stone Inkelse swing tag on a black cord' },
-  'graphic-design': { art: 'letterhead', alt: 'Inkelse letterhead with wordmark' },
-  'event-branding': { art: 'cup', alt: 'Black Inkelse branded coffee cup' },
+export const SERVICE_IMAGES: Record<string, { src: string; alt: string }> = {
+  printing: { src: '/images/brand/cards.jpg', alt: 'Matte black Inkelse business cards' },
+  'corporate-gifting': { src: '/images/brand/box.jpg', alt: 'Black Inkelse rigid gift box with white foil wordmark' },
+  signage: { src: '/images/brand/tote.jpg', alt: 'Black tote with large Inkelse wordmark' },
+  packaging: { src: '/images/brand/tag.jpg', alt: 'Stone swing tag with Inkelse monogram on black cord' },
+  'graphic-design': { src: '/images/brand/notebook.jpg', alt: 'Stone notebook with Inkelse wordmark and oversized k' },
+  'event-branding': { src: '/images/brand/cup.jpg', alt: 'Black Inkelse branded coffee cup' },
 };

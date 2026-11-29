@@ -21,8 +21,7 @@ export default function ProjectsPage() {
           label="Our work"
           lines={['Work that', 'speaks for us.']}
           lead="A selection of branding projects we’ve delivered end-to-end — design, print and delivery."
-          scene="merch"
-          slug="Work · Proof 06"
+          image={{ src: '/images/brand/tote.jpg', alt: 'Black tote with large Inkelse wordmark' }}
         />
 
         <div className="grid gap-px bg-sand/10 md:grid-cols-2">

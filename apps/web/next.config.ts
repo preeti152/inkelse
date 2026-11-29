@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'res.cloudinary.com' },
     ],
     formats: ['image/avif', 'image/webp'],
+    // Allow higher quality for brand photography (default 75 softens fine type on the mockups).
+    qualities: [75, 90],
   },
 
   // Reasonable defaults for an e-commerce site

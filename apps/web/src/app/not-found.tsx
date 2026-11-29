@@ -1,8 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Header } from '@/components/layout/Header';
 import { FooterCMYK } from '@/components/layout/FooterCMYK';
-import { FlatLay } from '@/components/art/FlatLay';
 
 export default function NotFound() {
   return (
@@ -27,8 +27,8 @@ export default function NotFound() {
             <ArrowRight className="arrow-nudge h-4 w-4" strokeWidth={1.5} />
           </Link>
         </div>
-        <div className="relative min-h-[22rem] overflow-hidden">
-          <FlatLay scene="mail" className="absolute inset-0" />
+        <div className="relative min-h-[20rem] overflow-hidden bg-sand-300">
+          <Image quality={90} src="/images/brand/envelope.jpg" alt="Sealed black Inkelse envelope" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
       </main>
 
