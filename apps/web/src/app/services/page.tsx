@@ -7,6 +7,8 @@ import { PageHero } from '@/components/layout/PageHero';
 import { BrandBand } from '@/components/marketing/BrandBand';
 import { ServiceGrid } from '@/components/marketing/Services';
 import { CtaBand } from '@/components/marketing/CtaBand';
+import { BoxStudio } from '@/components/marketing/BoxStudio';
+import { Faq } from '@/components/marketing/Faq';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -26,6 +28,8 @@ export default function ServicesPage() {
         />
         <BrandBand />
         <ServiceGrid />
+        <BoxStudio />
+        <Faq />
         <CtaBand lines={['Not sure what', 'you need?']} lead="Tell us about your brand or event — we’ll recommend the right mix and send a clear quote." />
       </main>
       <FooterCMYK />

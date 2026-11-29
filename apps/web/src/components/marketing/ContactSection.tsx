@@ -99,9 +99,9 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
           </ul>
           <div className="mt-10 flex items-end justify-between gap-6">
             <p className="text-sm leading-relaxed text-sand/55">
-              {CONTACT.address.city}, {CONTACT.address.state}
+              {CONTACT.address.city}, {CONTACT.address.state}, {CONTACT.address.country}
               <br />
-              {CONTACT.address.country}
+              {CONTACT.hours}
             </p>
             <Logo variant="monogram" className="h-12 w-12 text-sand-50" />
           </div>

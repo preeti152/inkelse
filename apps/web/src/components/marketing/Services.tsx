@@ -1,8 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
@@ -11,8 +12,9 @@ import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components
 import { SERVICE_IMAGES } from '@/lib/brand-images';
 
 /**
- * Section 3 — Services: a seamless editorial grid. Hairlines instead of gaps,
- * a photograph per service, and a quiet hover (image zoom + underline + arrow).
+ * Section 3 — Services as an editorial index: large numbered rows that fill
+ * with coal from the bottom on hover while the service's photograph follows
+ * the cursor. On touch screens each row shows its thumbnail inline.
  */
 export function Services() {
   return (
@@ -32,8 +34,102 @@ export function Services() {
         </Reveal>
       </div>
 
-      <ServiceGrid />
+      <ServiceIndex />
     </Stage>
+  );
+}
+
+/** Numbered service rows with a cursor-following photograph (desktop). */
+export function ServiceIndex() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState<number | null>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 260, damping: 28 });
+  const y = useSpring(my, { stiffness: 260, damping: 28 });
+
+  const onMove = (e: React.PointerEvent<HTMLUListElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set(e.clientX - r.left);
+    my.set(e.clientY - r.top);
+  };
+
+  const current = active === null ? null : SERVICES[active];
+  const img = current ? SERVICE_IMAGES[current.slug] : null;
+
+  return (
+    <ul
+      className="relative border-t border-coal/10"
+      onPointerMove={onMove}
+      onPointerLeave={() => setActive(null)}
+    >
+      {SERVICES.map((s, i) => {
+        const thumb = SERVICE_IMAGES[s.slug];
+        return (
+          <li key={s.id} className="border-b border-coal/10">
+            <Link
+              href={`/services/${s.slug}`}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(i)}
+              onFocus={() => setActive(i)}
+              onBlur={() => setActive(null)}
+              className="group relative block overflow-hidden"
+            >
+              {/* Coal fill rising on hover */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 origin-bottom scale-y-0 bg-coal transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100"
+              />
+              <div className="relative mx-auto grid max-w-[90rem] grid-cols-12 items-center gap-4 px-6 py-7 transition-colors duration-500 group-hover:text-sand-50 group-focus-visible:text-sand-50 md:px-10 md:py-9 lg:px-14">
+                <span className="col-span-2 text-[11px] font-medium tracking-[0.2em] text-mute transition-colors group-hover:text-sand/60 md:col-span-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {thumb && (
+                  <span className="relative col-span-3 aspect-square overflow-hidden bg-sand-300 sm:col-span-2 lg:hidden">
+                    <Image src={thumb.src} alt="" fill sizes="25vw" className="object-cover" />
+                  </span>
+                )}
+                <span className="col-span-7 flex items-center gap-4 sm:col-span-8 lg:col-span-5">
+                  <ServiceIcon name={s.icon} className="hidden h-6 w-6 shrink-0 md:block" strokeWidth={1} />
+                  <span className="text-[length:clamp(1.6rem,3.6vw,3.25rem)] font-light leading-none tracking-[-0.02em]">{s.name}</span>
+                </span>
+                <span className="col-span-12 hidden text-[15px] leading-relaxed text-coal/65 transition-colors group-hover:text-sand/70 lg:col-span-5 lg:block">
+                  {s.description}
+                </span>
+                <span className="col-span-12 hidden justify-end lg:col-span-1 lg:flex">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-coal/20 transition-all duration-500 group-hover:rotate-45 group-hover:border-sand/40">
+                    <ArrowUpRight className="h-5 w-5" strokeWidth={1.25} />
+                  </span>
+                </span>
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+
+      {/* Cursor-following photograph (desktop, pointer only) */}
+      {!reduce && (
+        <motion.div
+          aria-hidden="true"
+          style={{ x, y }}
+          className="pointer-events-none absolute left-0 top-0 z-20 hidden lg:block"
+        >
+          <AnimatePresence>
+            {img && (
+              <motion.div
+                key={img.src}
+                initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
+                animate={{ opacity: 1, scale: 1, rotate: -3 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute -left-36 -top-48 h-64 w-72 overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]"
+              >
+                <Image src={img.src} alt="" fill sizes="288px" className="object-cover" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      )}
+    </ul>
   );
 }
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Facebook, Instagram, Youtube, Twitter, ArrowRight, Check } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Twitter, Linkedin, ArrowRight, Check } from 'lucide-react';
 import { BRAND, CONTACT, SOCIAL, SERVICES, getWhatsAppUrl } from '@inkora/brand';
 import { Logo } from '@/components/brand/Logo';
 
@@ -112,9 +112,11 @@ export function FooterCMYK() {
               <br />
               {CONTACT.address.city}, {CONTACT.address.state} {CONTACT.address.pincode}
             </p>
+            <p className="mt-3 text-sm text-sand/50">{CONTACT.hours}</p>
             <div className="mt-6 flex items-center gap-2">
               {SOCIAL.facebook && <SocialLink href={SOCIAL.facebook} icon={Facebook} label="Facebook" />}
               {SOCIAL.instagram && <SocialLink href={SOCIAL.instagram} icon={Instagram} label="Instagram" />}
+              {SOCIAL.linkedin && <SocialLink href={SOCIAL.linkedin} icon={Linkedin} label="LinkedIn" />}
               {SOCIAL.youtube && <SocialLink href={SOCIAL.youtube} icon={Youtube} label="YouTube" />}
               {SOCIAL.twitter && <SocialLink href={SOCIAL.twitter} icon={Twitter} label="Twitter" />}
             </div>

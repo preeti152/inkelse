@@ -39,20 +39,20 @@ export const BRAND = {
 
 export const CONTACT = {
   /** WhatsApp number in international format WITHOUT + (for wa.me URLs). */
-  whatsapp: '918920468955',
+  whatsapp: '918882522790',
 
   /** Predefined WhatsApp message. */
   whatsappMessage:
     "Hi Inkelse! I'd like to get a quote for my branding / printing requirement.",
 
   /** Display phone. */
-  phone: '+91 89204 68955',
-  phoneHref: '+918920468955',
+  phone: '+91 88825 22790',
+  phoneHref: '+918882522790',
 
   /** Primary contact email. */
-  email: 'deepanshu06022003@gmail.com',
-  supportEmail: 'deepanshu06022003@gmail.com',
-  ordersEmail: 'deepanshu06022003@gmail.com',
+  email: 'info@inkelse.com',
+  supportEmail: 'info@inkelse.com',
+  ordersEmail: 'info@inkelse.com',
 
   /** Office address. */
   address: {
@@ -371,3 +371,63 @@ export function getWhatsAppUrl(customMessage?: string): string {
 export type BrandConfig = typeof BRAND;
 export type ContactConfig = typeof CONTACT;
 export type ColorsConfig = typeof COLORS;
+
+// -----------------------------------------------------------------
+// FAQ (drives the FAQ section and the on-site assistant).
+// Keep answers factual — no prices or fixed timelines we can't promise.
+// -----------------------------------------------------------------
+
+export const FAQS: { q: string; a: string; keywords: string[] }[] = [
+  {
+    q: 'What can Inkelse make for my brand?',
+    a: 'Printing (business cards, brochures, catalogues, stationery, large-format), corporate gifting and hampers, signage and standees, packaging, graphic design and event branding — all from one partner.',
+    keywords: ['service', 'services', 'make', 'offer', 'do you', 'what can', 'products'],
+  },
+  {
+    q: 'How much will my order cost?',
+    a: 'Every brief is different, so we send a clear, itemised quote — no hidden costs. Share the item, quantity and deadline on WhatsApp or the quote form and we usually reply within a few hours.',
+    keywords: ['price', 'pricing', 'cost', 'rate', 'quote', 'quotation', 'budget', 'how much', 'charges'],
+  },
+  {
+    q: 'How long does production take?',
+    a: 'It depends on the product and quantity. We confirm the timeline with your quote, and we move fast on tight deadlines without cutting corners.',
+    keywords: ['time', 'timeline', 'how long', 'days', 'urgent', 'deadline', 'turnaround', 'fast', 'rush'],
+  },
+  {
+    q: 'Do you deliver outside Delhi?',
+    a: 'Yes — we ship pan-India, packed with care and tracked to your door.',
+    keywords: ['deliver', 'delivery', 'ship', 'shipping', 'india', 'city', 'courier', 'outside'],
+  },
+  {
+    q: "I don't have a design. Can you help?",
+    a: 'Yes. Our in-house studio designs it for you, and you review and approve everything before anything is printed.',
+    keywords: ['design', 'designer', 'artwork', 'logo', 'file', 'creative', 'help me'],
+  },
+  {
+    q: 'Can I see a proof before printing?',
+    a: 'Always. Design approval is a fixed step in our process — nothing goes to production until you sign off.',
+    keywords: ['proof', 'sample', 'approve', 'approval', 'check', 'preview', 'mockup'],
+  },
+  {
+    q: 'Do you handle small orders as well as bulk?',
+    a: 'Yes — from a single box of business cards to large corporate runs. Tell us your quantity and we will suggest the best way to produce it.',
+    keywords: ['small', 'bulk', 'minimum', 'moq', 'quantity', 'large', 'single'],
+  },
+  {
+    q: 'Can you put together corporate gift hampers?',
+    a: 'Yes — onboarding kits, festival hampers, client appreciation gifts and work-anniversary tokens, branded and packed end-to-end.',
+    keywords: ['gift', 'gifting', 'hamper', 'diwali', 'kit', 'onboarding', 'corporate gift'],
+  },
+];
+
+// -----------------------------------------------------------------
+// Gift-box configurator options (shown as preferences — confirmed in the quote).
+// -----------------------------------------------------------------
+
+export const BOX_FINISHES = [
+  { id: 'matte-black', name: 'Matte black', face: '#141414', edge: '#0A0A0A', ink: '#EDE9E3' },
+  { id: 'stone', name: 'Stone', face: '#DDD6CC', edge: '#C9C1B5', ink: '#141414' },
+  { id: 'ivory', name: 'Ivory', face: '#F3EFE8', edge: '#E2DCD2', ink: '#141414' },
+] as const;
+
+export const BOX_DETAILS = ['White foil wordmark', 'Blind emboss', 'Monogram seal', 'Ribbon pull'] as const;

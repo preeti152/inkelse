@@ -5,6 +5,9 @@ import { ScrollNarrative } from '@/components/marketing/ScrollNarrative';
 import { HeroInkelse } from '@/components/marketing/HeroInkelse';
 import { BrandBand } from '@/components/marketing/BrandBand';
 import { Services } from '@/components/marketing/Services';
+import { ScrollStatement } from '@/components/marketing/ScrollStatement';
+import { BoxStudio } from '@/components/marketing/BoxStudio';
+import { Faq } from '@/components/marketing/Faq';
 import { StudioStatement } from '@/components/marketing/StudioStatement';
 import { FeaturedProjects } from '@/components/marketing/FeaturedProjects';
 import { WhyInkelse } from '@/components/marketing/WhyInkelse';
@@ -14,15 +17,15 @@ import { TestimonialsSection } from '@/components/marketing/TestimonialsSection'
 import { ContactSection } from '@/components/marketing/ContactSection';
 
 /**
- * Home — "Atelier" homepage, composed from the brand board.
- * Surfaces alternate stone ↔ coal like the board itself; every section is
- * full-bleed with hairline grids, so there is no dead space.
+ * Home — "Atelier" homepage, art-directed from the brand board.
+ * Stone ↔ coal surfaces alternate like the board; every section is full-bleed.
  *
- *  Hero (sand, split with flat-lay)  →  BrandBand (coal, 4 pillars)
- *  Services (paper grid)             →  StudioStatement (image | story)
- *  FeaturedProjects (coal bento)     →  WhyInkelse (sand grid)
- *  Industries (coal marquee)         →  HowWeWork (paper, drawn rule)
- *  Testimonials (slim, honest)       →  Contact (coal | sand split)
+ *  Hero (flat-lay as a 3D surface + floating 3D card)  →  BrandBand (4 pillars)
+ *  ScrollStatement (manifesto that inks in on scroll)  →  Services (editorial index)
+ *  StudioStatement (image | story)                     →  BoxStudio (3D gift-box configurator)
+ *  FeaturedProjects (coal bento)                       →  WhyInkelse (hairline grid)
+ *  Industries (coal marquee)                           →  HowWeWork (drawn process rule)
+ *  Faq (accordion + assistant)                         →  Testimonials (honest)  →  Contact
  */
 export default function HomePage() {
   return (
@@ -33,12 +36,15 @@ export default function HomePage() {
       <main id="main">
         <HeroInkelse />
         <BrandBand />
+        <ScrollStatement />
         <Services />
         <StudioStatement />
+        <BoxStudio />
         <FeaturedProjects />
         <WhyInkelse />
         <Industries />
         <HowWeWork />
+        <Faq />
         <TestimonialsSection />
         <ContactSection />
       </main>

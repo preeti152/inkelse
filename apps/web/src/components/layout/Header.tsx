@@ -12,8 +12,8 @@ import { cn } from '@/lib/cn';
 const NAV_LINKS = [
   { href: '/services', label: 'Services' },
   { href: '/projects', label: 'Work' },
+  { href: '/#box-studio', label: 'Box Studio' },
   { href: '/about', label: 'Studio' },
-  { href: '/#process', label: 'Process' },
   { href: '/contact', label: 'Contact' },
 ];
 
