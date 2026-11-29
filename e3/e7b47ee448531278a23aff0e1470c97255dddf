@@ -1,0 +1,62 @@
+apps/web/src/components/marketing/FeaturedProjects.tsx
+  s_984beccf989876::t_c4aec37d50434f 11,104-108
+  s_984beccf989876::t_a1dcd3ca8ed9d5 109
+apps/web/src/components/art/BoardScene.tsx
+  s_984beccf989876::t_d796be03f79707 1-14,22-120,122-131,133-143,145-152,154-163,165-171,173-182,184-192,194-203
+  s_984beccf989876::t_c86b44786801ba 15-21,121,132,144,153,164,172,183,193
+apps/web/src/components/marketing/Services.tsx
+  s_984beccf989876::t_6c3b764a6c4778 4
+  s_984beccf989876::t_14b37c0e2b3f9b 41-45,48,53,59,64-65,68-69,71,73-75
+apps/web/src/components/marketing/HeroInkelse.tsx
+  s_984beccf989876::t_106a838d50faf2 122
+apps/web/src/components/marketing/CardStudio.tsx
+  s_984beccf989876::t_89addbd92f4327 15-31,41,55-57,63-68,127,194-195,197-198,200-215,217-220,222,226-233,235-245,308-310,316-317,321-322,325,331-368
+  s_984beccf989876::t_b4c82ba563fca1 120
+  s_984beccf989876::t_c259710dfc8e28 369
+apps/web/src/components/marketing/WhyInkelse.tsx
+  s_984beccf989876::t_fa4f11d2e599d7 3-4,6-7,9-10,12-23,39,41-42,47,49-62,71-239
+apps/web/src/app/about/page.tsx
+  s_984beccf989876::t_ab777726ac1f4b 7,24,27
+packages/brand/index.ts
+  s_984beccf989876::t_8d2271dbb28403 431-434,437-453
+apps/web/src/components/marketing/HowWeWork.tsx
+  s_984beccf989876::t_8906854ffc7d75 7,11,32-33
+apps/web/src/components/marketing/ScrollStatement.tsx
+  s_984beccf989876::t_03c615b3dfcbc9 23-24,26-32,34-48,50,56,71,100-116,124-125,127,129,160-162,164,167,171,177,179,182,184
+apps/web/src/components/marketing/AboutContent.tsx
+  s_984beccf989876::t_e66e9b8968ee92 1-208
+apps/web/src/components/marketing/Industries.tsx
+  s_984beccf989876::t_f86b5660698801 1-4,7-10,13-15,17-24,26-28,30-42
+  s_984beccf989876::t_f117b38c148bae 25,29
+apps/web/src/components/marketing/ProjectsExplorer.tsx
+  s_984beccf989876::t_a1e3728fa9f61f 1-122
+apps/web/src/components/marketing/BrandBoard.tsx
+  s_984beccf989876::t_106a838d50faf2 82
+apps/web/src/components/marketing/BoxStudio.tsx
+  s_984beccf989876::t_642137f2d931eb 227
+  s_984beccf989876::t_2f2188a5fcc6e8 4-5,7,16-18,22-23,26,29-39,44,53,56-57,62-93,96-99,106-138,141,146-147,159,184,191,199,209,214-219,221,223-226,228-253
+apps/web/src/components/three/GiftBox3D.tsx
+  s_984beccf989876::t_15886006a6374e 23,27-28,36,75,110,113,159,161,165-167,176,182
+apps/web/src/app/projects/page.tsx
+  s_984beccf989876::t_15126718605a65 6,18,27
+apps/web/src/components/marketing/ProjectTracker.tsx
+  s_984beccf989876::t_8906854ffc7d75 1-115
+apps/web/src/components/marketing/LivePhoto.tsx
+  s_984beccf989876::t_c1fcf9f69f0ae5 8,10-11,15-21,97-98,101-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "e3e7b47ee448531278a23aff0e1470c97255dddf",
+  "prompts": {},
+  "sessions": {
+    "s_984beccf989876": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "eb0f5b06-85f1-4d10-92c9-3508e1e5428c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "preeti152 <preetidhankar2002@gmail.com>"
+    }
+  }
+}
