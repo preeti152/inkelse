@@ -155,7 +155,7 @@ export function CardStudio() {
   });
 
   return (
-    <Stage id="card-studio" tone="sand" divider>
+    <Stage id="card-studio" tone="paper" divider>
       <div className="grid lg:grid-cols-12">
         {/* ── Stage ─────────────────────────────────── */}
         <div className="relative min-h-[24rem] overflow-hidden bg-[radial-gradient(70%_60%_at_50%_40%,#2A2A2A_0%,#151515_55%,#0B0B0B_100%)] lg:col-span-7 lg:min-h-[42rem]">

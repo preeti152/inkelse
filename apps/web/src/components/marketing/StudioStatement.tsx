@@ -20,7 +20,7 @@ export function StudioStatement() {
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-3%', '3%']);
 
   return (
-    <section ref={ref} aria-label="The studio" className="grid bg-sand lg:grid-cols-2">
+    <section ref={ref} aria-label="The studio" className="grid border-t border-coal/10 bg-sand-100 lg:grid-cols-2">
       <div className="relative min-h-[28rem] overflow-hidden lg:min-h-[44rem]">
         <motion.div style={{ y }} className="absolute inset-[-4%_0]">
           <FlatLay scene="stationery" delay={0.1} className="absolute inset-0" />

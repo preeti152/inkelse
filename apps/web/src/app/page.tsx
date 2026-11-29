@@ -19,14 +19,15 @@ import { ContactSection } from '@/components/marketing/ContactSection';
 
 /**
  * Home — "Atelier" homepage, art-directed from the brand board.
- * Stone ↔ coal surfaces alternate like the board; every section is full-bleed.
+ * Colour runs in chapters, not stripes — three surfaces only:
+ *   stone  sand      #E6E1DA   Hero · Services · Belief           | FAQ · Testimonials
+ *   coal   coal      #111111   BrandBand | Work + Industries | Contact panel · Footer
+ *   paper  sand-100  #EEEAE4   Studio · Box Studio · Card Studio  | Why · Process
  *
- *  Hero (flat-lay as a 3D surface + floating 3D card)  →  BrandBand (4 pillars)
- *  ScrollStatement (belief + touchpoint list)          →  Services (editorial index)
- *  StudioStatement (image | story)                     →  BoxStudio (3D gift-box configurator)
- *  FeaturedProjects (coal bento)                       →  WhyInkelse (hairline grid)
- *  Industries (coal marquee)                           →  HowWeWork (drawn process rule)
- *  Faq (accordion + assistant)                         →  Testimonials (honest)  →  Contact
+ *  Hero → BrandBand → Services → Belief (press-proof quote)
+ *  → Studio → Box Studio → Card Studio
+ *  → Featured work → Industries
+ *  → Why Inkelse → How we work → FAQ → Testimonials → Contact
  */
 export default function HomePage() {
   return (
@@ -43,8 +44,8 @@ export default function HomePage() {
         <BoxStudio />
         <CardStudio />
         <FeaturedProjects />
-        <WhyInkelse />
         <Industries />
+        <WhyInkelse />
         <HowWeWork />
         <Faq />
         <TestimonialsSection />

@@ -14,13 +14,14 @@ const QUANTITIES = ['25', '50', '100', '250', '500+'];
 
 /** Seamless studio backdrop chosen to flatter each finish (wall, floor, is-dark). */
 const BACKDROPS: Record<string, { wall: string; floor: string; dark: boolean }> = {
-  'matte-black': { wall: '#CDBFAE', floor: '#BCAD9A', dark: false },
-  stone: { wall: '#56655C', floor: '#47544C', dark: true },
-  ivory: { wall: '#6E5444', floor: '#5C4537', dark: true },
-  kraft: { wall: '#2C3A33', floor: '#222D27', dark: true },
-  forest: { wall: '#E2D3BB', floor: '#D2C1A5', dark: false },
-  navy: { wall: '#D8C3AC', floor: '#C7B096', dark: false },
-  oxblood: { wall: '#E9D9CC', floor: '#DCC8B8', dark: false },
+  // Brand surfaces only: dark boxes on warm stone, light boxes on warm coal.
+  'matte-black': { wall: '#D9D2C9', floor: '#CCC4B9', dark: false },
+  forest: { wall: '#DED8CF', floor: '#D0C8BD', dark: false },
+  navy: { wall: '#DED8CF', floor: '#D0C8BD', dark: false },
+  oxblood: { wall: '#E3DDD5', floor: '#D5CEC4', dark: false },
+  stone: { wall: '#1E1D1B', floor: '#151413', dark: true },
+  ivory: { wall: '#222120', floor: '#181716', dark: true },
+  kraft: { wall: '#1E1D1B', floor: '#151413', dark: true },
 };
 
 /**

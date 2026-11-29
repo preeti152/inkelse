@@ -17,7 +17,7 @@ import { ObjectTile } from '@/components/art/ObjectTile';
  */
 export function Services() {
   return (
-    <Stage id="services" tone="paper">
+    <Stage id="services" tone="sand">
       {/* Header row */}
       <div className="mx-auto grid max-w-[90rem] gap-10 px-6 py-20 md:px-10 md:py-24 lg:grid-cols-12 lg:px-14">
         <SectionHeading className="lg:col-span-7" label="What we do" lines={['From card', 'to campaign.']} />
