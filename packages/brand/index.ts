@@ -428,6 +428,26 @@ export const BOX_FINISHES = [
   { id: 'matte-black', name: 'Matte black', face: '#141414', edge: '#0A0A0A', ink: '#EDE9E3' },
   { id: 'stone', name: 'Stone', face: '#DDD6CC', edge: '#C9C1B5', ink: '#141414' },
   { id: 'ivory', name: 'Ivory', face: '#F3EFE8', edge: '#E2DCD2', ink: '#141414' },
+  { id: 'kraft', name: 'Kraft', face: '#B98E62', edge: '#9C7550', ink: '#1A1410' },
+  { id: 'forest', name: 'Forest green', face: '#22362C', edge: '#17251E', ink: '#EDE9E3' },
+  { id: 'navy', name: 'Midnight navy', face: '#1B2436', edge: '#121926', ink: '#EDE9E3' },
+  { id: 'oxblood', name: 'Oxblood', face: '#4A1D24', edge: '#341419', ink: '#EDE9E3' },
 ] as const;
 
-export const BOX_DETAILS = ['White foil wordmark', 'Blind emboss', 'Monogram seal', 'Ribbon pull'] as const;
+/** Foil / print colour for the wordmark, seal and ribbon. */
+export const BOX_FOILS = [
+  { id: 'silver', name: 'Silver foil', color: '#E6E6E6', sheen: 'linear-gradient(110deg,#ffffff,#bdbdbd 45%,#ffffff 55%,#a9a9a9)' },
+  { id: 'gold', name: 'Gold foil', color: '#D8B46A', sheen: 'linear-gradient(110deg,#f7e3a8,#c79a3e 45%,#f7e3a8 55%,#b4852e)' },
+  { id: 'copper', name: 'Copper foil', color: '#C7825A', sheen: 'linear-gradient(110deg,#f2c4a6,#b06a40 45%,#f2c4a6 55%,#9a5532)' },
+  { id: 'ink', name: 'Tone-on-tone ink', color: '', sheen: '' },
+] as const;
+
+export const BOX_DETAILS = ['Blind emboss', 'Monogram seal', 'Ribbon pull'] as const;
+
+/** One-tap starting points for the Box Studio. */
+export const BOX_PRESETS = [
+  { name: 'Corporate black', finish: 'matte-black', foil: 'silver', details: ['Monogram seal'] },
+  { name: 'Festive', finish: 'oxblood', foil: 'gold', details: ['Monogram seal', 'Ribbon pull'] },
+  { name: 'Eco kraft', finish: 'kraft', foil: 'ink', details: ['Monogram seal'] },
+  { name: 'Luxe green', finish: 'forest', foil: 'gold', details: ['Ribbon pull'] },
+] as const;

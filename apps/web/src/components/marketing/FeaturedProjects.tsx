@@ -8,6 +8,7 @@ import { Stage } from '@/components/layout/Stage';
 import { Logo } from '@/components/brand/Logo';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
 import { cn } from '@/lib/cn';
+import { FlatLay } from '@/components/art/FlatLay';
 
 /**
  * Section — Selected work. A typographic bento on coal: the lead case study
@@ -99,6 +100,12 @@ export function ProjectCard({
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
         </span>
       </div>
+
+      {featured && (
+        <div className="relative -mx-2 my-6 min-h-[14rem] flex-1 overflow-hidden ring-1 ring-inset ring-coal/10 md:-mx-4">
+          <FlatLay scene="gifting" interactive={false} delay={0.1} className="absolute inset-0 transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]" />
+        </div>
+      )}
 
       <div className="relative">
         <p className="text-[13px] opacity-60">{project.client}</p>

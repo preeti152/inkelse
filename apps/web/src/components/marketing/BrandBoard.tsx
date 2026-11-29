@@ -79,7 +79,7 @@ export function BrandBoard() {
             transition={{ duration: 1.4, delay: 0.1, ease: EASE_OUT }}
             className="relative aspect-square sm:aspect-[4/3] lg:col-span-7 lg:aspect-auto"
           >
-            <LivePhoto priority sizes="(min-width: 1024px) 58vw, 100vw" className="absolute inset-0">
+            <LivePhoto className="absolute inset-0">
               <span className="pointer-events-none absolute bottom-5 right-6 hidden font-mono text-[10px] uppercase tracking-[0.2em] text-coal/60 lg:block">
                 Hover the dots
               </span>

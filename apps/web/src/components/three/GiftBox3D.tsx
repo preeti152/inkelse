@@ -20,9 +20,12 @@ export function GiftBox3D({
   finish,
   open = false,
   details = [],
+  foil,
   className,
 }: {
   finish: BoxFinish;
+  /** Foil colour for wordmark, seal and ribbon. Omit or empty colour = tone-on-tone ink. */
+  foil?: { color: string; sheen: string };
   open?: boolean;
   /** Selected detail labels — changes small visual cues (emboss, ribbon, seal). */
   details?: readonly string[];
@@ -30,7 +33,7 @@ export function GiftBox3D({
 }) {
   const reduce = useReducedMotion();
   const rotY = useMotionValue(-32);
-  const rotX = useMotionValue(-22);
+  const rotX = useMotionValue(-32);
   const sy = useSpring(rotY, { stiffness: 70, damping: 18 });
   const sx = useSpring(rotX, { stiffness: 70, damping: 18 });
   const transform = useTransform([sx, sy], ([x, y]) => `rotateX(${x}deg) rotateY(${y}deg)`);
@@ -69,6 +72,7 @@ export function GiftBox3D({
   };
 
   const has = (d: string) => details.includes(d);
+  const ink = foil?.color || finish.ink;
 
   // Geometry (px) — scaled responsively via the wrapper's CSS scale.
   const W = 300;
@@ -103,10 +107,10 @@ export function GiftBox3D({
         {/* Floor shadow */}
         <div
           aria-hidden="true"
-          className="absolute left-1/2 top-[68%] h-16 w-[22rem] -translate-x-1/2 rounded-[100%] bg-black/25 blur-2xl"
+          className="absolute left-1/2 top-[62%] h-16 w-[24rem] -translate-x-1/2 rounded-[100%] bg-black/30 blur-2xl"
         />
 
-        <div className="scale-[0.72] sm:scale-90 lg:scale-100">
+        <div className="scale-[0.72] sm:scale-95 lg:scale-[1.12]">
           <motion.div className="relative" style={{ width: 0, height: 0, transformStyle: 'preserve-3d', transform }}>
             {/* ── Base tray ─────────────────────── */}
             <div className="absolute" style={{ transformStyle: 'preserve-3d', transform: `translateY(${L / 2}px)` }}>
@@ -152,13 +156,15 @@ export function GiftBox3D({
                 D + 6,
                 `rotateX(90deg) translateZ(${L / 2}px)`,
                 `linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 45%), ${base}`,
-                <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ color: finish.ink }}>
+                <div className="absolute inset-0 flex flex-col items-center justify-center" style={{ color: ink }}>
                   <span
-                    className="text-[34px] font-light lowercase tracking-[0.14em]"
+                    className="text-[38px] font-light lowercase tracking-[0.14em]"
                     style={
                       has('Blind emboss')
                         ? { color: 'transparent', textShadow: `1px 1px 1px rgba(255,255,255,0.25), -1px -1px 1px rgba(0,0,0,0.35)` }
-                        : undefined
+                        : foil?.sheen
+                          ? { backgroundImage: foil.sheen, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }
+                          : undefined
                     }
                   >
                     {BRAND.name}
@@ -167,13 +173,13 @@ export function GiftBox3D({
                   {has('Monogram seal') && (
                     <span
                       className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border text-[15px] font-light"
-                      style={{ borderColor: finish.ink }}
+                      style={{ borderColor: ink }}
                     >
                       k
                     </span>
                   )}
                   {has('Ribbon pull') && (
-                    <span aria-hidden="true" className="absolute inset-y-0 left-[18%] w-3" style={{ background: finish.ink, opacity: 0.85 }} />
+                    <span aria-hidden="true" className="absolute inset-y-0 left-[18%] w-3" style={{ background: foil?.sheen || ink, opacity: 0.9 }} />
                   )}
                 </div>,
               )}

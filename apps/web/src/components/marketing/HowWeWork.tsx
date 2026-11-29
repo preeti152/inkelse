@@ -4,11 +4,11 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { PROCESS_STEPS } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
-import { FlatLay } from '@/components/art/FlatLay';
+import { ProjectTracker } from './ProjectTracker';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
 
 /**
- * Section — Process. Split intro (heading + live mail flat-lay), then five
+ * Section — Process. Split intro (heading + live project tracker), then five
  * columns on a single rule that draws itself across as the section scrolls by.
  */
 export function HowWeWork() {
@@ -29,8 +29,8 @@ export function HowWeWork() {
             </p>
           </Reveal>
         </div>
-        <Reveal delay={0.1} className="relative min-h-[18rem] overflow-hidden lg:col-span-6 lg:min-h-[24rem]">
-          <FlatLay scene="mail" className="absolute inset-0" />
+        <Reveal delay={0.1} className="lg:col-span-6">
+          <ProjectTracker className="h-full min-h-[26rem]" />
         </Reveal>
       </div>
 

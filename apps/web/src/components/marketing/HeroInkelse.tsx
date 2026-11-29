@@ -119,7 +119,7 @@ export function HeroInkelse() {
           transition={{ duration: 1.4, delay: 0.1, ease: EASE_OUT }}
           className="relative aspect-square overflow-hidden bg-sand-300 sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
         >
-          <LivePhoto priority parallaxY={imageY} className="absolute inset-0" />
+          <LivePhoto parallaxY={imageY} className="absolute inset-0" />
 
           {/* Floating 3D card (desktop) */}
           <motion.div

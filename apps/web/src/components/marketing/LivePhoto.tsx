@@ -1,24 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
+import { BoardScene, BOARD_SPOTS } from '@/components/art/BoardScene';
 
-/** Source photo + its pixel size (hotspot coordinates are % of this image). */
-const PHOTO = { src: '/images/brand/hero-flatlay.jpg', w: 2456, h: 2480 };
+/** The scene is a square vector illustration (hotspot coordinates are % of it). */
+const SCENE = { w: 1200, h: 1200 };
 
 /** Interactive points on the flat-lay → the service each object represents. */
 const HOTSPOTS = [
-  { x: 37.9, y: 20.2, label: 'Rigid gift box', service: 'Corporate gifting', href: '/services/corporate-gifting' },
-  { x: 82.2, y: 33.9, label: 'Tote bag', service: 'Branded merchandise', href: '/services/corporate-gifting' },
-  { x: 13.0, y: 37.9, label: 'Business cards', service: 'Printing', href: '/services/printing' },
-  { x: 35.8, y: 61.3, label: 'Notebook', service: 'Graphic design', href: '/services/graphic-design' },
-  { x: 64.3, y: 67.7, label: 'Coffee cup', service: 'Event branding', href: '/services/event-branding' },
-  { x: 76.5, y: 81.5, label: 'Swing tag', service: 'Packaging', href: '/services/packaging' },
-  { x: 22.0, y: 89.5, label: 'Envelope & seal', service: 'Stationery printing', href: '/services/printing' },
+  { ...BOARD_SPOTS.box, label: 'Rigid gift box', service: 'Corporate gifting', href: '/services/corporate-gifting' },
+  { ...BOARD_SPOTS.tote, label: 'Tote bag', service: 'Branded merchandise', href: '/services/corporate-gifting' },
+  { ...BOARD_SPOTS.cards, label: 'Business cards', service: 'Printing', href: '/services/printing' },
+  { ...BOARD_SPOTS.notebook, label: 'Notebook', service: 'Graphic design', href: '/services/graphic-design' },
+  { ...BOARD_SPOTS.cup, label: 'Coffee cup', service: 'Event branding', href: '/services/event-branding' },
+  { ...BOARD_SPOTS.tag, label: 'Swing tag', service: 'Packaging', href: '/services/packaging' },
+  { ...BOARD_SPOTS.envelope, label: 'Envelope & seal', service: 'Stationery printing', href: '/services/printing' },
 ];
 
 /**
@@ -35,15 +35,11 @@ const HOTSPOTS = [
 export function LivePhoto({
   className,
   hotspots = true,
-  priority = false,
-  sizes = '(min-width: 1024px) 50vw, 100vw',
   parallaxY,
   children,
 }: {
   className?: string;
   hotspots?: boolean;
-  priority?: boolean;
-  sizes?: string;
   /** Optional vertical parallax (e.g. from useScroll), as a CSS length MotionValue. */
   parallaxY?: MotionValue<string>;
   /** Overlays rendered above the photo (e.g. a floating card). */
@@ -98,19 +94,13 @@ export function LivePhoto({
           <div
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             style={{
-              width: `max(104cqw, calc(104cqh * ${PHOTO.w / PHOTO.h}))`,
-              aspectRatio: `${PHOTO.w} / ${PHOTO.h}`,
+              width: `max(104cqw, calc(104cqh * ${SCENE.w / SCENE.h}))`,
+              aspectRatio: `${SCENE.w} / ${SCENE.h}`,
             }}
           >
-            <Image
-              quality={90}
-              src={PHOTO.src}
-              alt="Inkelse branded stationery flat-lay: gift box, business cards, notebook, coffee cup, envelope with seal, swing tag and tote bag in matte black and stone."
-              fill
-              priority={priority}
-              sizes={sizes}
-              className="object-cover"
-            />
+            <div role="img" aria-label="Inkelse branded pieces on a stone table: gift box, tote bag, business cards, notebook, pen, coffee cup, swing tag and envelope with seal." className="absolute inset-0">
+              <BoardScene className="h-full w-full" />
+            </div>
             {hotspots && HOTSPOTS.map((h, i) => <Hotspot key={h.label} spot={h} index={i} reduce={!!reduce} />)}
           </div>
         </motion.div>

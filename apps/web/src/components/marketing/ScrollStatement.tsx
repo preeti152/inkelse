@@ -20,25 +20,40 @@ const TOUCHPOINTS: { art: ArtKey; title: string; note: string }[] = [
   { art: 'standee', title: 'The sign at the door', note: 'Signage & event branding' },
 ];
 
-type Word = { text: string; hl: boolean };
+/** Highlighter inks for the four key phrases (CMYK + warm grey). */
+const MARKERS = ['rgba(10,174,236,0.32)', 'rgba(233,30,99,0.26)', 'rgba(255,214,0,0.55)', 'rgba(140,133,124,0.3)'];
 
-function parse(statement: string): Word[] {
-  const words: Word[] = [];
+type Token = { text: string; phrase: number | null; start: number; end: number };
+
+/** Split the statement into plain words and whole highlighted phrases (with word-index ranges). */
+function tokenize(statement: string): { tokens: Token[]; total: number } {
+  const tokens: Token[] = [];
+  let index = 0;
+  let phrase = 0;
   statement.split(/(\[\[.*?\]\])/).forEach((chunk) => {
-    const hl = chunk.startsWith('[[');
-    chunk
-      .replace(/\[\[|\]\]/g, '')
-      .split(' ')
-      .filter(Boolean)
-      .forEach((t) => words.push({ text: t, hl }));
+    if (!chunk.trim()) return;
+    if (chunk.startsWith('[[')) {
+      const text = chunk.slice(2, -2);
+      const n = text.split(' ').length;
+      tokens.push({ text, phrase: phrase++, start: index, end: index + n });
+      index += n;
+    } else {
+      chunk
+        .split(' ')
+        .filter(Boolean)
+        .forEach((w) => {
+          tokens.push({ text: w, phrase: null, start: index, end: index + 1 });
+          index += 1;
+        });
+    }
   });
-  return words;
+  return { tokens, total: index };
 }
 
 /**
  * Our belief — an editorial manifesto with depth:
  *  • words "print" from faint to full ink as you scroll
- *  • key phrases get a sweeping ink highlighter
+ *  • key phrases get a sweeping marker highlight in the four print inks
  *  • a giant outlined k seal turns slowly in the background
  *  • brand objects float at the edges with scroll parallax
  *  • three touchpoint tiles make the statement visual
@@ -53,7 +68,7 @@ export function ScrollStatement() {
   const sealRotate = useTransform(sectionProgress, [0, 1], [reduce ? 0 : -25, reduce ? 0 : 35]);
   const floatB = useTransform(sectionProgress, [0, 1], reduce ? ['0%', '0%'] : ['10%', '-70%']);
 
-  const words = parse(STATEMENT);
+  const { tokens, total } = tokenize(STATEMENT);
   const plain = STATEMENT.replace(/\[\[|\]\]/g, '');
 
   return (
@@ -82,9 +97,23 @@ export function ScrollStatement() {
         <p className="relative text-[length:clamp(2rem,4.2vw,3.9rem)] font-light leading-[1.22] tracking-[-0.015em] text-coal lg:col-span-9">
           {reduce ? (
             <>
-              {words.map((w, i) => (
-                <span key={i} className={w.hl ? 'bg-coal px-1 text-sand-50 [box-decoration-break:clone]' : undefined}>
-                  {w.text}{' '}
+              {tokens.map((t, i) => (
+                <span key={i}>
+                  {t.phrase === null ? (
+                    t.text
+                  ) : (
+                    <span
+                      className="font-normal [box-decoration-break:clone]"
+                      style={{
+                        backgroundImage: `linear-gradient(${MARKERS[t.phrase % MARKERS.length]}, ${MARKERS[t.phrase % MARKERS.length]})`,
+                        backgroundRepeat: 'no-repeat',
+                        backgroundPosition: '0 88%',
+                        backgroundSize: '100% 0.42em',
+                      }}
+                    >
+                      {t.text}
+                    </span>
+                  )}{' '}
                 </span>
               ))}
             </>
@@ -92,12 +121,12 @@ export function ScrollStatement() {
             <>
               <span className="sr-only">{plain}</span>
               <span aria-hidden="true">
-                {words.map((w, i) => (
-                  <InkWord
+                {tokens.map((t, i) => (
+                  <InkToken
                     key={i}
-                    word={w}
+                    token={t}
                     progress={scrollYProgress}
-                    range={[i / words.length, Math.min(1, (i + 1.5) / words.length)]}
+                    range={[t.start / total, Math.min(1, (t.end + 0.8) / total)]}
                   />
                 ))}
               </span>
@@ -128,32 +157,31 @@ export function ScrollStatement() {
   );
 }
 
-function InkWord({ word, progress, range }: { word: Word; progress: MotionValue<number>; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const sweep = useTransform(progress, [range[0], range[1]], ['0% 100%', '100% 100%']);
-  const color = useTransform(progress, [range[0], range[1]], ['#111111', '#F5F2ED']);
+function InkToken({ token, progress, range }: { token: Token; progress: MotionValue<number>; range: [number, number] }) {
+  const opacity = useTransform(progress, [range[0], Math.min(1, range[0] + 0.06)], [0.16, 1]);
+  const sweep = useTransform(progress, range, ['0% 0.42em', '100% 0.42em']);
 
-  if (!word.hl) {
+  if (token.phrase === null) {
     return (
       <motion.span style={{ opacity }} className="inline">
-        {word.text}{' '}
+        {token.text}{' '}
       </motion.span>
     );
   }
+  const ink = MARKERS[token.phrase % MARKERS.length];
   return (
     <>
       <motion.span
         style={{
           opacity,
-          color,
-          backgroundImage: 'linear-gradient(#111111, #111111)',
+          backgroundImage: `linear-gradient(${ink}, ${ink})`,
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: '0 50%',
+          backgroundPosition: '0 88%',
           backgroundSize: sweep,
         }}
-        className="inline px-[0.12em] [box-decoration-break:clone]"
+        className="inline font-normal [box-decoration-break:clone]"
       >
-        {word.text}
+        {token.text}
       </motion.span>{' '}
     </>
   );
