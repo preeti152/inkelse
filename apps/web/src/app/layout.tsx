@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from 'next';
-import { Jost } from 'next/font/google';
+import { Montserrat } from 'next/font/google';
 import { BRAND, SEO, getBrandName, getBrandTagline, getSiteUrl } from '@inkora/brand';
 import './globals.css';
 
 // ─── Fonts (self-hosted via next/font) ──────────────────────────
-// Jost — geometric, airy; matches the thin "inkelse" wordmark on the brand board.
-const jost = Jost({
+// Montserrat — thin, wide geometric sans; matches the "inkelse" wordmark and the
+// tracked capitals on the brand board. Variable font (all weights, one file).
+// Note: Jost was tried first but next/font/google crashes on it (Google serves
+// Jost files from URLs without a font extension, which Next 15.5's loader rejects).
+const sans = Montserrat({
   subsets: ['latin'],
   display: 'swap',
-  weight: ['300', '400', '500', '600'],
   variable: '--font-sans',
 });
 
@@ -87,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jost.variable} bg-sand`}>
+    <html lang="en" className={`${sans.variable} bg-sand`}>
       <body className="min-h-screen bg-sand text-coal antialiased">
         {/* Skip-to-content link for accessibility */}
         <a

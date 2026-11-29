@@ -59,7 +59,7 @@ export function HeroInkelse() {
     <div ref={ref} className="relative bg-sand pt-20">
       <div className="studio-light paper relative grid lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12">
         {/* ── Copy ─────────────────────────────────────────── */}
-        <div className="relative z-10 flex flex-col justify-center px-6 pb-14 pt-14 md:px-10 lg:col-span-5 lg:py-16 lg:pl-14 lg:pr-8 xl:pl-20">
+        <div className="relative z-10 flex flex-col justify-center px-6 pb-14 pt-14 md:px-10 lg:col-span-6 lg:py-16 lg:pl-14 lg:pr-10 xl:pl-20">
           <motion.p {...fade(0)} className="label text-mute">
             {BRAND.description}
           </motion.p>
@@ -69,7 +69,7 @@ export function HeroInkelse() {
             inView={false}
             delay={0.15}
             lines={['Design.', 'Print.', 'Build Brands.']}
-            className="mt-8 text-[length:clamp(3.25rem,6.4vw,6.25rem)] font-normal leading-[1.02] tracking-[-0.025em] text-coal"
+            className="mt-8 text-[length:clamp(2.75rem,4.6vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.03em] text-coal"
           />
 
           <motion.span {...fade(0.6)} className="rule mt-10 text-coal" />
@@ -119,7 +119,7 @@ export function HeroInkelse() {
           initial={reduce ? false : { clipPath: 'inset(0 0 0 100%)' }}
           animate={{ clipPath: 'inset(0 0 0 0%)' }}
           transition={{ duration: 1.4, delay: 0.1, ease: EASE_OUT }}
-          className="relative aspect-square overflow-hidden bg-sand-300 [perspective:1400px] sm:aspect-[4/3] lg:col-span-7 lg:aspect-auto"
+          className="relative aspect-square overflow-hidden bg-sand-300 [perspective:1400px] sm:aspect-[4/3] lg:col-span-6 lg:aspect-auto"
         >
           <motion.div style={{ y: imageY, rotateX: tiltX, rotateY: tiltY, scale: 1.06 }} className="absolute inset-[-4%_-2%]">
             <motion.div
@@ -133,7 +133,7 @@ export function HeroInkelse() {
                 alt="Inkelse branded stationery flat-lay: gift box, business cards, notebook, coffee cup, envelope with seal, swing tag and tote bag in matte black and stone."
                 fill
                 priority
-                sizes="(min-width: 1024px) 58vw, 100vw"
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover object-center"
               />
             </motion.div>
