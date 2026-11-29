@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * BusinessCard3D — the Inkelse card as a real 3D object.
- * Front: matte black with foil wordmark + seal. Back: stone with live contact
+ * Front: matte black with a silver-foil wordmark, foil seal and a painted CMYK edge. Back: stone with live contact
  * details (tap-to-call / mail). Tilts toward the pointer; flips on hover
  * (desktop) or tap (touch / keyboard via the button).
  */
@@ -47,22 +47,30 @@ export function BusinessCard3D({ className }: { className?: string }) {
           className="absolute inset-0"
         >
           {/* Front */}
-          <div className="absolute inset-0 flex flex-col justify-between rounded-[6px] bg-[#141414] p-[7%] text-sand-50 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55),0_2px_0_rgba(255,255,255,0.06)_inset] [backface-visibility:hidden]">
+          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[6px] bg-[radial-gradient(120%_100%_at_15%_0%,#262421_0%,#141414_55%,#0c0c0c_100%)] p-[7%] text-sand-50 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55),0_2px_0_rgba(255,255,255,0.06)_inset] [backface-visibility:hidden]">
             <div>
-              <span className="block text-[clamp(1.1rem,2.4vw,1.6rem)] font-light lowercase leading-none tracking-wordmark">{BRAND.name}</span>
+              <span className="block bg-[linear-gradient(100deg,#9C968E_0%,#F5F2ED_38%,#B9B3AA_55%,#EEEAE4_75%,#8F8981_100%)] bg-clip-text text-[clamp(1.1rem,2.4vw,1.6rem)] font-light lowercase leading-none tracking-wordmark text-transparent">
+                {BRAND.name}
+              </span>
               <span className="mt-2 block text-[7.5px] font-medium uppercase leading-[1.6] tracking-[0.24em] text-sand/70">
                 Design to print,
                 <br />
                 beyond the screen.
               </span>
             </div>
-            <Logo variant="monogram" className="h-7 w-7 self-end text-sand-50" />
+            <Logo variant="monogram" className="h-7 w-7 self-end text-[#CFC9C0]" />
+            {/* Painted CMYK edge */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[3px]">
+              {['#0AAEEC', '#E91E63', '#FFD600', '#F5F2ED'].map((c) => (
+                <span key={c} className="flex-1" style={{ backgroundColor: c }} />
+              ))}
+            </span>
             {/* Foil sheen */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[6px] bg-[linear-gradient(115deg,transparent_35%,rgba(255,255,255,0.10)_50%,transparent_65%)]" />
           </div>
 
           {/* Back */}
-          <div className="absolute inset-0 flex flex-col justify-between rounded-[6px] bg-[#EEEAE4] p-[7%] text-coal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
+          <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[6px] bg-[#EEEAE4] p-[7%] text-coal shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)]">
             <div className="flex items-start justify-between">
               <span className="text-[13px] font-light lowercase tracking-wordmark">{BRAND.name}</span>
               <Logo variant="monogram" className="h-6 w-6 text-coal" />
@@ -78,6 +86,11 @@ export function BusinessCard3D({ className }: { className?: string }) {
                 inkelse.com · {CONTACT.address.city}
               </span>
             </div>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[3px]">
+              {['#0AAEEC', '#E91E63', '#FFD600', '#111111'].map((c) => (
+                <span key={c} className="flex-1" style={{ backgroundColor: c }} />
+              ))}
+            </span>
           </div>
         </motion.div>
       </motion.div>

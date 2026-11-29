@@ -22,7 +22,7 @@ import { ContactSection } from '@/components/marketing/ContactSection';
  * Stone ↔ coal surfaces alternate like the board; every section is full-bleed.
  *
  *  Hero (flat-lay as a 3D surface + floating 3D card)  →  BrandBand (4 pillars)
- *  ScrollStatement (manifesto that inks in on scroll)  →  Services (editorial index)
+ *  ScrollStatement (belief + touchpoint list)          →  Services (editorial index)
  *  StudioStatement (image | story)                     →  BoxStudio (3D gift-box configurator)
  *  FeaturedProjects (coal bento)                       →  WhyInkelse (hairline grid)
  *  Industries (coal marquee)                           →  HowWeWork (drawn process rule)
