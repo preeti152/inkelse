@@ -37,8 +37,8 @@ export default function HomePage() {
       <main id="main">
         <HeroInkelse />
         <BrandBand />
-        <ScrollStatement />
         <Services />
+        <ScrollStatement />
         <StudioStatement />
         <BoxStudio />
         <CardStudio />

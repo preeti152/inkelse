@@ -20,10 +20,10 @@ export function Services() {
     <Stage id="services" tone="paper">
       {/* Header row */}
       <div className="mx-auto grid max-w-[90rem] gap-10 px-6 py-20 md:px-10 md:py-24 lg:grid-cols-12 lg:px-14">
-        <SectionHeading className="lg:col-span-7" label="What we do" lines={['One studio.', 'Every brand touchpoint.']} />
+        <SectionHeading className="lg:col-span-7" label="What we do" lines={['From card', 'to campaign.']} />
         <Reveal delay={0.15} className="flex flex-col justify-end lg:col-span-5">
           <p className="text-lg leading-relaxed text-coal/75">
-            Six crafts under one roof — so your cards, gifts, signs and boxes all look like they came from the same
+            Six crafts, one team — so your cards, gifts, signs and boxes all look like they came from the same
             brand. Because they did.
           </p>
           <Link href="/services" className="group mt-6 inline-flex w-fit items-center gap-2 text-[12px] font-medium uppercase tracking-[0.22em] text-coal">

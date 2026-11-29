@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Check, MessageCircle, PackageOpen, Package as PackageClosed, Hand, Sparkles } from 'lucide-react';
 import { BOX_FINISHES, BOX_FOILS, BOX_DETAILS, BOX_PRESETS, getWhatsAppUrl } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
@@ -10,6 +11,17 @@ import { GiftBox3D } from '@/components/three/GiftBox3D';
 import { cn } from '@/lib/cn';
 
 const QUANTITIES = ['25', '50', '100', '250', '500+'];
+
+/** Seamless studio backdrop chosen to flatter each finish (wall, floor, is-dark). */
+const BACKDROPS: Record<string, { wall: string; floor: string; dark: boolean }> = {
+  'matte-black': { wall: '#CDBFAE', floor: '#BCAD9A', dark: false },
+  stone: { wall: '#56655C', floor: '#47544C', dark: true },
+  ivory: { wall: '#6E5444', floor: '#5C4537', dark: true },
+  kraft: { wall: '#2C3A33', floor: '#222D27', dark: true },
+  forest: { wall: '#E2D3BB', floor: '#D2C1A5', dark: false },
+  navy: { wall: '#D8C3AC', floor: '#C7B096', dark: false },
+  oxblood: { wall: '#E9D9CC', floor: '#DCC8B8', dark: false },
+};
 
 /**
  * Box Studio — an interactive 3D configurator for a branded gift box.
@@ -27,6 +39,7 @@ export function BoxStudio() {
 
   const finish = BOX_FINISHES.find((f) => f.id === finishId) ?? BOX_FINISHES[0];
   const foil = BOX_FOILS.find((f) => f.id === foilId) ?? BOX_FOILS[0];
+  const bd = BACKDROPS[finish.id] ?? BACKDROPS['matte-black'];
   const toggle = (d: string) => {
     setPreset('');
     setDetails((cur) => (cur.includes(d) ? cur.filter((x) => x !== d) : [...cur, d]));
@@ -210,13 +223,31 @@ export function BoxStudio() {
           </Reveal>
         </div>
 
-        {/* ── 3D stage ──────────────────────────────────── */}
-        <div className="relative min-h-[28rem] overflow-hidden bg-[radial-gradient(85%_70%_at_50%_30%,#F7F4EF_0%,#E6E1DA_55%,#D3CBC0_100%)] lg:col-span-7 lg:min-h-[46rem]">
-          {/* Floor line + soft spotlight for depth */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-[64%] h-px bg-coal/10" />
-          <div aria-hidden="true" className="absolute left-1/2 top-[18%] h-[60%] w-[70%] -translate-x-1/2 rounded-full bg-white/40 blur-[90px]" />
+        {/* ── 3D stage: a seamless photo-studio set ─────────── */}
+        <motion.div
+          animate={{ backgroundColor: bd.wall }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="relative min-h-[30rem] overflow-hidden lg:col-span-7 lg:min-h-[46rem]"
+        >
+          {/* Floor sweep */}
+          <motion.div
+            aria-hidden="true"
+            animate={{ backgroundColor: bd.floor }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-x-0 bottom-0 h-[40%]"
+          />
+          {/* Cove shading where wall meets floor, key light, vignette */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-[50%] h-[22%] bg-gradient-to-b from-transparent via-black/[0.08] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(55%_45%_at_50%_32%,rgba(255,255,255,0.38),transparent_70%)]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(120%_95%_at_50%_45%,transparent_55%,rgba(0,0,0,0.28)_100%)]" />
 
-          <span className="label absolute left-6 top-6 z-10 flex items-center gap-2 text-coal/60 md:left-10 md:top-8">
+          {/* Plinth */}
+          <div aria-hidden="true" className="absolute left-1/2 top-[57%] h-[6.5rem] w-[min(26rem,82%)] -translate-x-1/2">
+            <div className="absolute inset-x-0 bottom-0 top-[2.2rem] rounded-b-[50%_38%] bg-black/[0.14]" />
+            <div className="absolute inset-x-0 top-0 h-[4.4rem] rounded-[100%] bg-white/[0.32] shadow-[inset_0_-6px_14px_rgba(0,0,0,0.08)]" />
+          </div>
+
+          <span className={cn('label absolute bottom-6 left-6 z-10 flex items-center gap-2 md:bottom-8 md:left-10', bd.dark ? 'text-sand-50/75' : 'text-coal/60')}>
             <Hand className="h-3.5 w-3.5" strokeWidth={1.5} />
             Drag to turn
           </span>
@@ -251,7 +282,7 @@ export function BoxStudio() {
               </div>
             </dl>
           </div>
-        </div>
+        </motion.div>
       </div>
     </Stage>
   );

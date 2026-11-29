@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Facebook, Instagram, Youtube, Twitter, Linkedin, ArrowRight, Check } from 'lucide-react';
-import { BRAND, CONTACT, SOCIAL, SERVICES, getWhatsAppUrl } from '@inkora/brand';
+import { BRAND, CONTACT, SOCIAL, SERVICES } from '@inkora/brand';
 import { Logo } from '@/components/brand/Logo';
 
 const STUDIO = [
@@ -88,32 +88,14 @@ export function FooterCMYK() {
             ))}
           </FooterCol>
           <div className="lg:col-span-3">
-            <p className="label text-sand/45">Contact</p>
-            <ul className="mt-5 space-y-2 text-[15px]">
-              <li>
-                <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="link-u pb-0.5 text-sand/75 hover:text-sand-50">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${CONTACT.phoneHref}`} className="link-u pb-0.5 text-sand/75 hover:text-sand-50">
-                  {CONTACT.phone}
-                </a>
-              </li>
-              <li className="truncate">
-                <a href={`mailto:${CONTACT.email}`} className="link-u pb-0.5 text-sand/75 hover:text-sand-50">
-                  {CONTACT.email}
-                </a>
-              </li>
-            </ul>
-            <p className="mt-5 text-sm leading-relaxed text-sand/50">
-              {CONTACT.address.line1}
-              <br />
-              {CONTACT.address.line2}
-              <br />
-              {CONTACT.address.city}, {CONTACT.address.state} {CONTACT.address.pincode}
+            <p className="label text-sand/45">Studio hours</p>
+            <p className="mt-5 text-[15px] text-sand/75">
+              {CONTACT.address.city}, {CONTACT.address.country}
             </p>
-            <p className="mt-3 text-sm text-sand/50">{CONTACT.hours}</p>
+            <p className="mt-1 text-[15px] text-sand/75">{CONTACT.hours}</p>
+            <Link href="/contact" className="btn-line-light mt-6 !min-h-11 !px-5">
+              Get a quote
+            </Link>
             <div className="mt-6 flex items-center gap-2">
               {SOCIAL.facebook && <SocialLink href={SOCIAL.facebook} icon={Facebook} label="Facebook" />}
               {SOCIAL.instagram && <SocialLink href={SOCIAL.instagram} icon={Instagram} label="Instagram" />}

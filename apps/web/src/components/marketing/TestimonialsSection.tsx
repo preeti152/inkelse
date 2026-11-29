@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { TESTIMONIALS, getWhatsAppUrl } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { Reveal } from '@/components/motion/Reveal';
+import { Logo } from '@/components/brand/Logo';
 
 /**
  * Testimonials — renders ONLY genuine client feedback. Until some exists, a
@@ -23,21 +24,29 @@ export function TestimonialsSection() {
   }
 
   return (
-    <Stage tone="sand" divider>
-      <Reveal className="mx-auto flex max-w-[90rem] flex-col items-start justify-between gap-6 px-6 py-12 md:flex-row md:items-center md:px-10 lg:px-14">
-        <div>
+    <Stage tone="sand" divider className="relative overflow-hidden">
+      <Reveal className="relative mx-auto grid max-w-[90rem] items-center gap-8 px-6 py-16 md:px-10 md:py-20 lg:grid-cols-12 lg:px-14">
+        <span aria-hidden="true" className="pointer-events-none select-none text-[10rem] font-light leading-[0.6] text-coal/10 lg:col-span-2 lg:text-[13rem]">
+          &ldquo;
+        </span>
+        <div className="lg:col-span-7">
           <p className="label text-mute">Client voices</p>
-          <p className="mt-3 text-2xl font-light text-coal md:text-3xl">Great work speaks — soon our clients will too.</p>
-          <p className="mt-2 text-[15px] text-coal/65">Real testimonials will appear here. No fabricated reviews, ever.</p>
+          <p className="mt-4 text-[length:clamp(1.75rem,3vw,2.75rem)] font-light leading-snug tracking-[-0.01em] text-coal">
+            Great work speaks — soon our clients will too.
+          </p>
+          <p className="mt-3 text-[15px] text-coal/65">Real testimonials will appear here as they come in. No fabricated reviews, ever.</p>
         </div>
-        <a
-          href={getWhatsAppUrl('Hi Inkelse! I worked with you and would like to share feedback.')}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-line shrink-0"
-        >
-          Share your feedback
-        </a>
+        <div className="flex items-center gap-5 lg:col-span-3 lg:justify-end">
+          <Logo variant="monogram" className="hidden h-12 w-12 text-coal/70 sm:block" />
+          <a
+            href={getWhatsAppUrl('Hi Inkelse! I worked with you and would like to share feedback.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-dark shrink-0"
+          >
+            Share your feedback
+          </a>
+        </div>
       </Reveal>
     </Stage>
   );

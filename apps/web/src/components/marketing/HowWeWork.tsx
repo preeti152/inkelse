@@ -2,10 +2,13 @@
 
 import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { MessageSquare, FileText, PenTool, Factory, Truck } from 'lucide-react';
 import { PROCESS_STEPS } from '@inkora/brand';
 import { Stage } from '@/components/layout/Stage';
 import { ProjectTracker } from './ProjectTracker';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
+
+const STEP_ICONS = [MessageSquare, FileText, PenTool, Factory, Truck];
 
 /**
  * Section — Process. Split intro (heading + live project tracker), then five
@@ -36,21 +39,31 @@ export function HowWeWork() {
 
       <div ref={railRef} className="mx-auto max-w-[90rem] px-6 pb-20 pt-16 md:px-10 md:pb-24 lg:px-14">
         {/* The rule */}
-        <div aria-hidden="true" className="relative hidden h-px bg-coal/15 lg:block">
+        <div aria-hidden="true" className="relative ml-8 hidden h-px bg-coal/15 lg:block">
           <motion.div className="absolute inset-0 origin-left bg-coal" style={{ scaleX: reduce ? 1 : draw }} />
         </div>
 
-        <StaggerGroup className="grid gap-px bg-coal/10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:bg-transparent">
-          {PROCESS_STEPS.map((s, i) => (
-            <motion.div key={s.step} variants={itemVariants} className="relative bg-sand-100 py-8 sm:px-6 lg:px-0 lg:pr-8 lg:pt-10">
-              <span aria-hidden="true" className="absolute -top-[5px] left-0 hidden h-[9px] w-[9px] rounded-full border border-coal bg-sand-100 lg:block" />
-              <p className="text-[length:clamp(2.5rem,4vw,3.5rem)] font-light leading-none tracking-tight text-coal/20">
-                {String(i + 1).padStart(2, '0')}
-              </p>
-              <h3 className="mt-6 text-xl font-normal tracking-tight text-coal">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-coal/70">{s.description}</p>
-            </motion.div>
-          ))}
+        <StaggerGroup className="grid gap-4 sm:grid-cols-2 lg:-mt-8 lg:grid-cols-5 lg:gap-6">
+          {PROCESS_STEPS.map((s, i) => {
+            const Icon = STEP_ICONS[i] ?? MessageSquare;
+            return (
+              <motion.div key={s.step} variants={itemVariants} className="group flex gap-5 lg:flex-col lg:gap-0">
+                {/* Node on the rule */}
+                <span className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-coal/20 bg-sand-100 text-coal transition-all duration-500 group-hover:border-coal group-hover:bg-coal group-hover:text-sand-50">
+                  <Icon className="h-6 w-6" strokeWidth={1.25} />
+                  <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-coal text-[10px] font-medium text-sand-50 transition-colors group-hover:bg-sand-50 group-hover:text-coal">
+                    {i + 1}
+                  </span>
+                </span>
+                {/* Card */}
+                <div className="flex-1 border border-coal/10 bg-sand-50/60 p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:border-coal/25 group-hover:bg-sand-50 group-hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.35)] lg:mt-6">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-mute">Step {String(i + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-3 text-xl font-normal tracking-tight text-coal">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-coal/70">{s.description}</p>
+                </div>
+              </motion.div>
+            );
+          })}
         </StaggerGroup>
       </div>
     </Stage>

@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { BRAND, INDUSTRIES } from '@inkora/brand';
+import { INDUSTRIES } from '@inkora/brand';
 import { Reveal, MaskLines } from '@/components/motion/Reveal';
 import { FlatLay } from '@/components/art/FlatLay';
 import { CropMarks, SheetMarker, SlugLine } from '@/components/print/PrintMarks';
@@ -37,15 +37,14 @@ export function StudioStatement() {
           <p className="label text-mute">The studio</p>
         </Reveal>
         <MaskLines
-          lines={['Beyond ink.', 'Beyond the screen.']}
+          lines={['Designed in-house.', 'Made to match.']}
           className="mt-6 text-[length:clamp(2.25rem,4.4vw,3.75rem)] font-normal leading-[1.05] tracking-[-0.02em] text-coal"
         />
         <Reveal delay={0.15}>
           <span className="rule mt-8 text-coal" />
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-coal/75">{BRAND.story}</p>
+          <p className="mt-8 max-w-lg text-lg leading-relaxed text-coal/75">From the first sketch to the final box, one in-house team handles your brand — so the card, the gift and the sign all look like they belong together.</p>
           <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-coal/65">
-            Businesses shouldn&apos;t have to juggle five vendors to look put-together. We design, print, pack and
-            deliver — so your brand feels the same in every hand it reaches.
+            Businesses shouldn&apos;t have to juggle five vendors to look put-together. We design, print, pack and deliver — with one point of contact from start to finish.
           </p>
         </Reveal>
 

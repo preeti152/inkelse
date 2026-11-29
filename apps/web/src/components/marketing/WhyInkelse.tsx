@@ -7,6 +7,8 @@ import { Logo } from '@/components/brand/Logo';
 import { ServiceIcon } from '@/components/brand/ServiceIcon';
 import { Reveal, SectionHeading, StaggerGroup, itemVariants } from '@/components/motion/Reveal';
 import { halftone } from '@/components/print/PrintMarks';
+import { ObjectTile } from '@/components/art/ObjectTile';
+import type { ArtKey } from '@/components/art/Objects';
 import { cn } from '@/lib/cn';
 
 /**
@@ -15,12 +17,14 @@ import { cn } from '@/lib/cn';
  * Bento of hairline tiles: a wide lead row, a rhythm of three, a wide close.
  */
 const VISUALS: Record<string, { Visual: () => React.ReactElement; span: string }> = {
-  layers: { Visual: Orbit, span: 'lg:col-span-7' },
-  gem: { Visual: Stocks, span: 'lg:col-span-5' },
+  // Spans follow the data order (zap, gem, headset, truck, layers, sparkles):
+  // lg rows = 4·4·4 / 5·7 / 12 — every row fills the grid, no gaps.
   zap: { Visual: Timeline, span: 'lg:col-span-4' },
+  gem: { Visual: Stocks, span: 'lg:col-span-4' },
   headset: { Visual: Chat, span: 'lg:col-span-4' },
-  truck: { Visual: Pins, span: 'sm:col-span-2 lg:col-span-4' },
-  sparkles: { Visual: Specimen, span: 'lg:col-span-12' },
+  truck: { Visual: Pins, span: 'lg:col-span-5' },
+  layers: { Visual: Orbit, span: 'sm:col-span-2 lg:col-span-7' },
+  sparkles: { Visual: Studio, span: 'lg:col-span-12' },
 };
 
 export function WhyInkelse() {
@@ -50,7 +54,7 @@ export function WhyInkelse() {
                 <div
                   className={cn(
                     'relative h-48 overflow-hidden border-b border-coal/10 md:h-56',
-                    wide && 'lg:order-2 lg:h-52 lg:flex-1 lg:border-b-0 lg:border-l',
+                    wide && 'lg:order-2 lg:h-64 lg:flex-1 lg:border-b-0 lg:border-l',
                   )}
                 >
                   <v.Visual />
@@ -207,33 +211,21 @@ function Pins() {
   );
 }
 
-function Specimen() {
-  const swatches = [
-    { n: 'Cyan', c: '#0AAEEC' },
-    { n: 'Magenta', c: '#E91E63' },
-    { n: 'Yellow', c: '#FFD600' },
-    { n: 'Key', c: '#111111' },
+/** Design expertise: three crisp stationery pieces from the studio. */
+function Studio() {
+  const pieces: { art: ArtKey; label: string }[] = [
+    { art: 'letterhead', label: 'Letterhead' },
+    { art: 'cards', label: 'Business cards' },
+    { art: 'tag', label: 'Swing tag' },
   ];
   return (
-    <div className="absolute inset-0 flex items-center justify-center gap-8 px-8 md:gap-14">
-      <span className="text-[length:clamp(4.5rem,9vw,7.5rem)] font-light leading-none tracking-[-0.04em] text-coal">Aa</span>
-      <div className="hidden flex-col gap-1 font-mono text-[10px] uppercase tracking-[0.2em] text-coal/55 md:flex">
-        <span>Montserrat · 300 / 400</span>
-        <span>Tracking +280</span>
-        <span>Grid · 12 col</span>
-      </div>
-      <div className="flex gap-2">
-        {swatches.map((s, i) => (
-          <div
-            key={s.n}
-            className="flex w-14 flex-col border border-coal/10 bg-sand-50 transition-transform duration-500 group-hover:-translate-y-2 md:w-16"
-            style={{ transitionDelay: `${i * 60}ms` }}
-          >
-            <div className="h-14 md:h-16" style={{ backgroundColor: s.c }} />
-            <span className="px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-coal/60">{s.n}</span>
-          </div>
-        ))}
-      </div>
+    <div className="absolute inset-0 grid grid-cols-3 gap-px bg-coal/10">
+      {pieces.map((p, i) => (
+        <div key={p.art} className="relative">
+          <ObjectTile art={p.art} scale={0.62} rotate={i === 1 ? 3 : -4} />
+          <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.18em] text-coal/50">{p.label}</span>
+        </div>
+      ))}
     </div>
   );
 }

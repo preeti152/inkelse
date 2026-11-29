@@ -109,7 +109,9 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
       </div>
 
       {/* ── Sand panel: form ───────────────────────────── */}
-      <div className="studio-light relative flex flex-col justify-center bg-sand-100 px-6 py-20 md:px-10 lg:px-14 lg:py-24 xl:pr-20">
+      <div className="studio-light relative flex overflow-hidden flex-col justify-center bg-sand-100 px-6 py-20 md:px-10 lg:px-14 lg:py-24 xl:pr-20">
+        {/* Watermark seal for depth */}
+        <Logo variant="monogram" className="pointer-events-none absolute -bottom-24 -right-24 h-[26rem] w-[26rem] text-coal/[0.05]" />
         <AnimatePresence mode="wait" initial={false}>
           {status === 'success' ? (
             <motion.div
@@ -118,7 +120,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               role="status"
-              className="max-w-lg"
+              className="relative z-10 max-w-lg"
             >
               <span className="flex h-14 w-14 items-center justify-center rounded-full border border-coal">
                 <Check className="h-6 w-6 text-coal" strokeWidth={1.5} />
@@ -133,7 +135,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
               </a>
             </motion.div>
           ) : (
-            <motion.form key="form" exit={{ opacity: 0 }} onSubmit={handleSubmit} className="w-full max-w-xl">
+            <motion.form key="form" exit={{ opacity: 0 }} onSubmit={handleSubmit} className="relative z-10 w-full max-w-xl">
               <p className="label text-mute">Request a quote</p>
               <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
                 <Field label="Name" name="name" autoComplete="name" required />
@@ -180,6 +182,20 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
             </motion.form>
           )}
         </AnimatePresence>
+
+        {/* What happens next */}
+        <ol className="relative mt-14 grid max-w-xl gap-px border-y border-coal/10 bg-coal/10 sm:grid-cols-3">
+          {[
+            { n: '01', t: 'We reply within hours' },
+            { n: '02', t: 'You get an itemised quote' },
+            { n: '03', t: 'You approve a proof before print' },
+          ].map((step) => (
+            <li key={step.n} className="bg-sand-100 py-4 pr-4 sm:px-4 sm:first:pl-0">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-mute">{step.n}</span>
+              <p className="mt-1.5 text-[14px] leading-snug text-coal">{step.t}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
